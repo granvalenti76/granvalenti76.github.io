@@ -235,9 +235,18 @@ Summarize user-visible changes first, then list fixes.</code></pre>
 
         <section class="docs-section" id="local-server" aria-labelledby="local-server-title">
             <h2 id="local-server-title">Local LLM server</h2>
-            <p>The Llama profile talks to any OpenAI-compatible server. These steps use <code>llama-server</code> from <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">llama.cpp ↗</a>. The server can run on the same Mac as TurboCode, as shown below, or on a <a href="#other-servers">private server on your local network</a>.</p>
+            <p>The Llama profile talks to any local inference server that speaks the OpenAI chat completions API: llama-server, MLX VLM, LM Studio, Ollama, vLLM and others. For the best experience, use <code>llama-server</code> from <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener noreferrer">llama.cpp ↗</a>. It can run on the same Mac as TurboCode, as shown below, or on a <a href="#other-servers">dedicated machine on your local network</a>.</p>
+
+            <h3 id="why-llama-server">Why llama-server</h3>
+            <p>llama-server answers <code>GET /props</code>, and TurboCode reads it so that nothing has to be configured by hand:</p>
+            <ul>
+                <li><strong>Context window.</strong> <code>default_generation_settings.n_ctx</code> is the context the model was loaded with. TurboCode sizes the conversation to it and follows a reload with a different <code>-c</code>.</li>
+                <li><strong>Reasoning.</strong> <code>chat_template_caps.reasoning_effort_levels</code> lists the levels the model’s chat template accepts, for example <code>none</code>, <code>minimal</code>, <code>low</code>, <code>medium</code>, <code>high</code>, <code>max</code>. The composer offers exactly those levels and changes them live, per request, without restarting the server.</li>
+                <li><strong>Image input.</strong> <code>modalities.vision</code> says whether a vision projector is loaded, so images are offered only when the model can see them.</li>
+                <li><strong>Automatic compaction.</strong> Because the context window is known, TurboCode compacts the conversation before the next message once it passes a threshold (80% by default, <strong>Settings → Agents → Context</strong>), with the same summary as <code>/compact</code>.</li>
+            </ul>
             <div class="docs-note">
-                <p><strong>Why llama-server?</strong> It is recommended because many models are available in GGUF format, and its specific API calls let TurboCode calculate context and cache automatically. You can still use any OpenAI-compatible LLM server: see <a href="#openai-compatible">Other OpenAI-compatible servers</a>.</p>
+                <p>Reasoning levels read from <code>/props</code> and automatic compaction arrive in version 0.66.</p>
             </div>
 
             <h3 id="server-setup">Setup</h3>
@@ -248,31 +257,28 @@ Summarize user-visible changes first, then list fixes.</code></pre>
                 </li>
                 <li>
                     <h4>Get a model</h4>
-                    <p>Download a GGUF model whose chat template supports tool calling, sized for your Mac’s memory. Qwen3.6-35B-A3B or better is recommended when your hardware can run it comfortably.</p>
+                    <p>Download a GGUF model whose chat template supports tool calls, sized for your Mac’s memory. See <a href="#recommended-models">Recommended models</a>.</p>
                 </li>
                 <li>
                     <h4>Start the server</h4>
-                    <p>Replace the model path with your own and keep this Terminal window open.</p>
-                    <pre tabindex="0" aria-label="Terminal command"><code>llama-server \
-  --model ~/models/your-model.gguf \
-  --ctx-size 32768 \
-  --jinja \
-  --host 127.0.0.1 \
-  --port 8080</code></pre>
+                    <p>Download the <a href="#server-script">ready-to-use script</a> and point it at your model. Keep this Terminal window open.</p>
+                    <pre tabindex="0" aria-label="Terminal commands"><code>curl -LO https://raw.githubusercontent.com/granvalenti76/TurboCode/dev/Scripts/turbocode-llama-server.sh
+chmod +x turbocode-llama-server.sh
+MODEL=~/models/Inkling-2-Mini-AD-IQ2_M.gguf ./turbocode-llama-server.sh</code></pre>
+                    <p>To start llama-server yourself, pass at least <code>--jinja</code>, which tool calls require. The other <a href="#server-flags">recommended flags</a> explain what the script adds.</p>
                 </li>
                 <li>
                     <h4>Check that it responds</h4>
                     <pre tabindex="0" aria-label="Terminal command"><code>curl http://127.0.0.1:8080/health</code></pre>
-                    <p>Wait until the model has finished loading. The server then reports a healthy status.</p>
+                    <p>Wait until the model has finished loading. The server then answers <code>{"status":"ok"}</code>.</p>
                 </li>
                 <li>
                     <h4>Check the TurboCode endpoint</h4>
-                    <p>If <code>models.json</code> does not exist yet, the <a href="#first-launch">first-launch setup</a> finds the server for you. Otherwise, the default endpoint is <code>http://127.0.0.1:8080/v1</code>, so with the command above there is nothing to change. If you use a different port or context size, edit the <code>llama</code> entry in <code>~/.turbocode/models.json</code>:</p>
+                    <p>If <code>models.json</code> does not exist yet, the <a href="#first-launch">first-launch setup</a> finds the server for you: port 8080 is one of those it probes. Otherwise, the default endpoint is <code>http://127.0.0.1:8080/v1</code>, so with the script’s defaults there is nothing to change. If you use a different address or port, edit the <code>llama</code> entry in <code>~/.turbocode/models.json</code>:</p>
                     <pre tabindex="0" aria-label="Part of the llama entry in models.json"><code>{
   "id": "llama",
   "provider": "openAICompatible",
   "url": "http://127.0.0.1:8080/v1",
-  "contextWindowTokens": 32768,
   "repositoryMap": "compact",
   "enabled": true
 }</code></pre>
@@ -280,58 +286,127 @@ Summarize user-visible changes first, then list fixes.</code></pre>
                 </li>
                 <li>
                     <h4>Run a first request</h4>
-                    <p>Select <strong>Llama</strong> in the composer and send a short request, such as “List this workspace”. After the turn, hover over the context ring in the composer to see the used and total context reported by the server.</p>
+                    <p>Select <strong>Llama</strong> in the composer, pick a reasoning level, and send a short request, such as “List this workspace”. After the turn, hover over the context ring in the composer to see the used and total context reported by the server.</p>
                 </li>
             </ol>
 
-            <h3 id="server-flags">Useful options</h3>
-            <div class="docs-table" role="region" aria-label="llama-server options" tabindex="0">
+            <h3 id="recommended-models">Recommended models</h3>
+            <p>The model is your choice: TurboCode works with any model your server can run with tool calls. These are suggestions.</p>
+            <p>On a Mac, mixture-of-experts (MoE) models give the best balance of quality and speed, because only a few billion parameters are active for each token. Good choices are:</p>
+            <ul>
+                <li><strong>Qwen3.6-35B-A3B</strong>, for a Mac with 32 GB or more.</li>
+                <li><strong>SenseNova</strong>, with its looped transformer.</li>
+                <li><strong>Inkling-2-Mini</strong>, described below.</li>
+            </ul>
+            <h4 id="inkling">Inkling-2-Mini</h4>
+            <p>Inkling-2-Mini was released in November 2026 and drew attention right away for its looped transformer: the middle 12 of its 24 layers run three times for each token, which adds depth without adding weights. In my experience it is on par with the dense Qwen3.8-27B.</p>
+            <p>It is a 26.4B mixture-of-experts model with 3.4B active parameters, text and image input, and an Apache-2.0 license. I often use TurboCode with it, in the <a href="https://huggingface.co/AtomicChat/Inkling-2-Mini-GGUF" target="_blank" rel="noopener noreferrer">AtomicChat GGUF build ↗</a>, which needs llama.cpp b12600 or newer.</p>
+            <div class="docs-table" role="region" aria-label="Inkling-2-Mini files by Mac memory" tabindex="0">
                 <table>
                     <thead>
-                        <tr><th scope="col">Option</th><th scope="col">Purpose</th></tr>
+                        <tr><th scope="col">Mac memory</th><th scope="col">File</th><th scope="col">Size</th></tr>
                     </thead>
                     <tbody>
-                        <tr><th scope="row"><code>--ctx-size N</code></th><td>Context window in tokens. Larger values allow longer sessions but use more memory. Set <code>contextWindowTokens</code> to match.</td></tr>
-                        <tr><th scope="row"><code>--jinja</code></th><td>Uses the model’s chat template, which tool calling requires. Recent builds enable it by default.</td></tr>
-                        <tr><th scope="row"><code>--chat-template-file FILE</code></th><td>Replaces the model’s template when it does not handle tool calls correctly.</td></tr>
-                        <tr><th scope="row"><code>--cache-type-k TYPE</code>, <code>--cache-type-v TYPE</code></th><td>Sets the KV cache data type. A quantized type such as <code>q4_0</code> reduces memory use, which helps with large context windows.</td></tr>
-                        <tr><th scope="row"><code>--mmproj FILE</code></th><td>Loads a multimodal projector for image input.</td></tr>
-                        <tr><th scope="row"><code>--host</code>, <code>--port</code></th><td>Sets the listening address and port. The defaults are <code>127.0.0.1</code> and <code>8080</code>.</td></tr>
+                        <tr><th scope="row">32 GB or more (recommended)</th><td>A larger <code>Inkling-2-Mini-AD-*</code> quantization, such as <code>AD-Q4_K</code></td><td>16.5 GB</td></tr>
+                        <tr><th scope="row">16 GB</th><td><code>Inkling-2-Mini-AD-IQ2_M.gguf</code></td><td>8.7 GB</td></tr>
                     </tbody>
                 </table>
             </div>
-            <p>A configuration tested with TurboCode on small and medium-sized projects uses <code>Qwen3.6-35B-A3B-UD-IQ2_XXS.gguf</code>, with a 132K context window and Q4 KV cache. On a MacBook with M4 and 16 GB of memory, the dense <code>Qwen3.8-27B-GSQ-RCO-IQ2_XS.gguf</code> with a q8 KV cache runs at about 10 tokens per second.</p>
-            <p>Reasoning is left to the server by default. To send a token budget with each request instead, change the model in <strong>Settings → Reasoning</strong>, but only if the endpoint’s chat template supports those fields.</p>
+            <p>For image input, also download <code>mmproj-Inkling-2-Mini-BF16.gguf</code> (642 MB). Prefer the <code>AD-</code> files; the model card lists which other files load on which llama.cpp build.</p>
+
+            <h3 id="server-script">Ready-to-use script</h3>
+            <p><a href="https://github.com/granvalenti76/TurboCode/blob/dev/Scripts/turbocode-llama-server.sh" target="_blank" rel="noopener noreferrer"><code>turbocode-llama-server.sh</code> ↗</a> starts llama-server with the <a href="#server-flags">recommended flags</a>. It is opinionated on purpose: one fixed set of flags gives a reproducible result, so a problem can be compared against a known setup.</p>
+            <pre tabindex="0" aria-label="Terminal command with image input"><code>MODEL=~/models/Inkling-2-Mini-AD-IQ2_M.gguf \
+MMPROJ=~/models/mmproj-Inkling-2-Mini-BF16.gguf \
+./turbocode-llama-server.sh</code></pre>
+            <div class="docs-table" role="region" aria-label="Script variables" tabindex="0">
+                <table>
+                    <thead>
+                        <tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Meaning</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row"><code>MODEL</code></th><td>Required</td><td>GGUF model file.</td></tr>
+                        <tr><th scope="row"><code>MMPROJ</code></th><td>Unset</td><td>Vision projector; set it to enable image input.</td></tr>
+                        <tr><th scope="row"><code>LLAMA_SERVER</code></th><td><code>llama-server</code> from <code>PATH</code></td><td>The llama-server binary.</td></tr>
+                        <tr><th scope="row"><code>HOST</code></th><td><code>127.0.0.1</code></td><td>Listen address; <code>0.0.0.0</code> serves the whole local network.</td></tr>
+                        <tr><th scope="row"><code>PORT</code></th><td><code>8080</code></td><td>Listen port, one of those TurboCode probes on first launch.</td></tr>
+                        <tr><th scope="row"><code>CTX</code></th><td><code>32768</code></td><td>Context window in tokens.</td></tr>
+                        <tr><th scope="row"><code>KV</code></th><td><code>q4_0</code></td><td>KV cache type for K and V.</td></tr>
+                        <tr><th scope="row"><code>EFFORT</code></th><td><code>low</code></td><td>Starting reasoning effort.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Arguments after <code>--</code> are passed to llama-server and override the defaults, for example <code>-- --temp 0.8</code>. <code>DRY_RUN=1</code> prints the command without starting the server, and <code>-h</code> shows the full help.</p>
+
+            <h3 id="server-flags">Recommended flags</h3>
+            <p>These are the flags the script passes, and why.</p>
+            <div class="docs-table" role="region" aria-label="Recommended llama-server flags" tabindex="0">
+                <table>
+                    <thead>
+                        <tr><th scope="col">Flag</th><th scope="col">Why</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row"><code>--jinja</code></th><td>Runs the model’s own chat template. Required for tool calls and for the reasoning levels in <code>/props</code>.</td></tr>
+                        <tr><th scope="row"><code>-c 32768</code></th><td>32K fits a 16 GB Mac with the IQ2_M model. Raise it if memory allows.</td></tr>
+                        <tr><th scope="row"><code>-np 1</code></th><td>One slot: the whole context belongs to one conversation and its prompt cache survives between turns.</td></tr>
+                        <tr><th scope="row"><code>-fa on</code></th><td>Flash attention, required for a quantized KV cache.</td></tr>
+                        <tr><th scope="row"><code>--cache-type-k q4_0</code>, <code>--cache-type-v q4_0</code></th><td>Cuts the KV cache to about a quarter of <code>f16</code>. <code>q8_0</code> keeps more quality where memory allows.</td></tr>
+                        <tr><th scope="row"><code>--reasoning on</code></th><td>Enables the model’s thinking.</td></tr>
+                        <tr><th scope="row"><code>--reasoning-preserve</code></th><td>Keeps earlier reasoning in the history for templates that support it. It is llama-server’s default; stated for clarity.</td></tr>
+                        <tr><th scope="row"><code>--reasoning-effort low</code></th><td>The starting level. TurboCode sends the composer’s level with each request.</td></tr>
+                        <tr><th scope="row"><code>--temp 0.6 --top-k 20 --top-p 1 --min-p 0.0</code></th><td>The sampling I use. The model’s own generation config uses temperature 1.0.</td></tr>
+                        <tr><th scope="row"><code>--presence-penalty 0.0 --repeat-penalty 1.0</code></th><td>No penalties: they disturb code and tool-call arguments.</td></tr>
+                        <tr><th scope="row"><code>--load-mode none</code></th><td>Reads the whole model into memory at startup instead of memory-mapping it.</td></tr>
+                        <tr><th scope="row"><code>--metrics</code></th><td>Enables <code>GET /metrics</code>. See <a href="#server-endpoints">Server endpoints</a>.</td></tr>
+                        <tr><th scope="row"><code>--no-mmproj</code> or <code>--mmproj FILE</code></th><td>Vision off, or on with the given projector.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><code>--props</code> is not needed and the script leaves it out. TurboCode only reads <code>GET /props</code>, which always works; <code>--props</code> enables <code>POST /props</code>, which lets any client change the server’s global settings.</p>
+            <p>If a model’s template does not handle tool calls correctly, replace it with <code>--chat-template-file FILE</code>.</p>
 
             <h3 id="vision">Enable image input</h3>
-            <p>Image input needs a vision model and its matching multimodal projector file, usually named <code>mmproj</code>:</p>
-            <pre tabindex="0" aria-label="Terminal command"><code>llama-server \
-  --model ~/models/your-vision-model.gguf \
-  --mmproj ~/models/your-vision-model-mmproj.gguf \
-  --ctx-size 32768 \
-  --jinja</code></pre>
-            <p>When you download a model with <code>--hf-repo</code>, llama.cpp can fetch the projector for you. To confirm that the server has vision enabled, check that <code>modalities.vision</code> is <code>true</code> here:</p>
+            <p>Image input needs a vision model and its matching multimodal projector file, usually named <code>mmproj</code>. With the script, set <code>MMPROJ</code>; by hand, pass <code>--mmproj FILE</code>. To confirm that the server has vision enabled, check that <code>modalities.vision</code> is <code>true</code> here:</p>
             <pre tabindex="0" aria-label="Terminal command"><code>curl http://127.0.0.1:8080/props</code></pre>
             <p>TurboCode reads this value automatically, so it follows the model actually loaded. For OpenAI-compatible servers without a <code>/props</code> endpoint, add this to the model’s entry in <code>models.json</code>:</p>
             <pre tabindex="0" aria-label="Key to add to models.json"><code>"supportsVision": true</code></pre>
 
-            <h3 id="other-servers">Private server on your local network</h3>
-            <p>You can run the model on a more powerful machine on your LAN and keep TurboCode on your Mac. On the server, start <code>llama-server</code> so that it listens on the network:</p>
-            <pre tabindex="0" aria-label="Terminal command to run on the server"><code>llama-server \
-  --model ~/models/your-model.gguf \
-  --ctx-size 32768 \
-  --jinja \
-  --host 0.0.0.0 \
-  --port 8080</code></pre>
-            <p>From your Mac, replace the example address with your server’s address and check that it responds:</p>
+            <h3 id="other-servers">Mac or a dedicated server</h3>
+            <p>A model running on the same Mac shares memory and GPU with everything else you do. A machine on your local network that serves the model is better when you have one: the Mac stays responsive, and the server can keep a larger quantization or context loaded. On the server, start the script so that it listens on the network:</p>
+            <pre tabindex="0" aria-label="Terminal command to run on the server"><code>HOST=0.0.0.0 MODEL=~/models/your-model.gguf ./turbocode-llama-server.sh</code></pre>
+            <p>The first-launch setup finds it when you type its address under <strong>Another machine</strong>. Otherwise, check from your Mac that it responds, replacing the example address with your server’s:</p>
             <pre tabindex="0" aria-label="Terminal command to run on your Mac"><code>curl http://192.168.1.50:8080/health</code></pre>
             <p>Then set <code>url</code> in the <code>llama</code> entry of <code>models.json</code> on your Mac, keeping <code>/v1</code> at the end, and start a new conversation:</p>
             <pre tabindex="0" aria-label="Key to change in models.json"><code>"url": "http://192.168.1.50:8080/v1"</code></pre>
             <div class="docs-note docs-note--warning">
-                <p>Do this only on a network you trust. Anyone who can reach an unprotected server can use it, and your prompts and code travel to that machine.</p>
+                <p><code>HOST=0.0.0.0</code> makes the server reachable by every device on your network, with no authentication. Do this only on a network you trust: your prompts and code travel to that machine.</p>
             </div>
-            <h4 id="openai-compatible">Other OpenAI-compatible servers</h4>
-            <p>Any other OpenAI-compatible server works the same way: point <code>url</code> at its <code>/v1</code> endpoint. The automatic context and cache calculations may not be available, so set <code>contextWindowTokens</code> to match your server’s context.</p>
+
+            <h3 id="openai-compatible">Other servers</h3>
+            <p>TurboCode tells three kinds of server apart, both on first launch and in <strong>Settings → Providers → Local Server</strong>. Every kind must answer <code>GET /v1/models</code>; what else it answers decides the kind.</p>
+            <div class="docs-table" role="region" aria-label="Local server kinds" tabindex="0">
+                <table>
+                    <thead>
+                        <tr><th scope="col">Server</th><th scope="col">Recognized by</th><th scope="col">Context window</th><th scope="col">Image input</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">llama-server</th><td><code>GET /props</code> with <code>n_ctx</code></td><td>Read from the server, follows a reload</td><td>Read from <code>/props</code></td></tr>
+                        <tr><th scope="row">MLX VLM (<code>mlx_vlm.server</code>)</th><td><code>GET /health</code> with <code>loaded_model</code>, <code>model_ready</code> and <code>apc_enabled</code></td><td>Chosen by you</td><td>On</td></tr>
+                        <tr><th scope="row">Any other OpenAI-compatible server (LM Studio, Ollama, vLLM, …)</th><td>Neither of the above</td><td>Chosen by you</td><td>Off</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p><a href="https://github.com/Blaizzy/mlx-vlm" target="_blank" rel="noopener noreferrer">MLX VLM ↗</a> runs models with Apple’s MLX framework. TurboCode preselects the model its <code>/health</code> names as loaded, even if <code>/v1/models</code> lists other cached models. Image input is on, because every model it serves goes through a vision processor. The context window is yours to choose: MLX VLM reports the model’s theoretical maximum (524K for SenseNova), not what fits in memory. It has no <code>/props</code>, so reasoning levels are not read.</p>
+
+            <h3 id="server-endpoints">Server endpoints</h3>
+            <p>llama-server exposes more than TurboCode uses today. All of them are plain <code>GET</code> requests on the server address.</p>
+            <ul>
+                <li><strong><code>/props</code></strong>, always on. Besides the context window, reasoning levels and vision, it reports the chat template’s capabilities (<code>supports_tool_calls</code>, <code>supports_parallel_tool_calls</code>, <code>supports_system_role</code>, <code>supports_preserve_reasoning</code>), the default sampling settings, the loaded model file and quantization, the number of slots, the llama.cpp build, and which optional endpoints are enabled.</li>
+                <li><strong><code>/slots</code></strong>, on by default. Per slot: context size, whether it is processing, prompt tokens, how many were reused from the cache, tokens decoded, and the sampling and reasoning settings of the current request.</li>
+                <li><strong><code>/metrics</code></strong>, with <code>--metrics</code>. Prometheus counters since the server started: prompt tokens processed and reused from the cache, tokens generated, time and throughput, requests processing and deferred, the longest sequence seen, and speculative decoding acceptance.</li>
+                <li><strong><code>/health</code></strong>: <code>{"status":"ok"}</code> once the model is loaded.</li>
+            </ul>
+            <p>Every chat completion response also carries a <code>timings</code> object with the prompt and generation token counts, cached tokens and tokens per second for that single request.</p>
         </section>
 
         <section class="docs-section" id="configuration" aria-labelledby="configuration-title">
@@ -382,7 +457,7 @@ Summarize user-visible changes first, then list fixes.</code></pre>
                 <dd>Make sure the server runs with <code>--jinja</code> and the model’s template supports tool calling. If it does not, provide a compatible template with <code>--chat-template-file</code>.</dd>
 
                 <dt>The context is smaller than expected</dt>
-                <dd>Hover over the context ring to see the size reported by the server. If you set <code>--parallel</code> explicitly, the context can be divided across server slots. Omit the option or increase <code>--ctx-size</code>.</dd>
+                <dd>Hover over the context ring to see the size reported by the server. With more than one slot, llama-server divides the context across them: start it with <code>-np 1</code>, as the script does, or increase <code>-c</code>.</dd>
 
                 <dt>A dropped image is refused</dt>
                 <dd>The active model has no vision support. Load a projector with <code>--mmproj</code> and <a href="#vision">check <code>/props</code></a>, or set <code>supportsVision</code> for servers without that endpoint. Codex and DeepSeek do not accept images.</dd>
