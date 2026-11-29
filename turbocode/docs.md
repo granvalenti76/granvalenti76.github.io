@@ -16,7 +16,7 @@ description: Install TurboCode, learn the session workflow and main features, an
 
 <div class="docs-page">
         <header class="docs-header">
-            <div class="crumb">turbocode / documentation · version 0.65</div>
+            <div class="crumb">turbocode / documentation · version 0.67</div>
             <h1>Using TurboCode</h1>
             <p class="docs-header__lead">Install the app, connect a model, and run your first task in Coding or Studio.</p>
             <div class="docs-paths">
@@ -183,7 +183,7 @@ Summarize user-visible changes first, then list fixes.</code></pre>
                 <li><strong>Xcode ACP agent</strong> makes TurboCode available inside Xcode. In Coding Intelligence settings, choose <strong>Add an ACP Agent</strong>, name it <code>TurboCode</code>, set the executable to the path below, and leave the interpreter empty.</li>
             </ul>
             <pre tabindex="0" aria-label="ACP helper path"><code>/Applications/TurboCode.app/Contents/Helpers/turbocode-acp</code></pre>
-            <p>Apple on-device does not receive Xcode build or test tools. See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.65/ACP_AGENT_SETUP.md" target="_blank" rel="noopener noreferrer">ACP setup guide ↗</a> for the full procedure.</p>
+            <p>Apple on-device does not receive Xcode build or test tools. See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.67/ACP_AGENT_SETUP.md" target="_blank" rel="noopener noreferrer">ACP setup guide ↗</a> for the full procedure.</p>
 
             <h3 id="delegation">Delegation: Coordinator → Worker</h3>
             <p>A capable model can plan a task and hand subtasks to a smaller local model, which keeps frontier usage down while the coordinator stays responsible for the final answer.</p>
@@ -230,7 +230,7 @@ Summarize user-visible changes first, then list fixes.</code></pre>
 
             <h3 id="plugins">TypeScript plugins</h3>
             <p>Plugins add typed tools and custom response widgets. Each one is a Node.js project built with <code>@granvalenti/turbocode-sdk</code>, and it runs as a separate process. TurboCode keeps control of approvals, workspace access, timeouts, and process lifecycle.</p>
-            <p>Installed plugins live in <code>~/.turbocode/plugins/&lt;plugin-id&gt;/</code>. Run <code>/reload</code> after a change. See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.65/TurboCode/Documentation/turbocode-typescript-plugins.md" target="_blank" rel="noopener noreferrer">plugin guide ↗</a> and the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.65/TurboCodeSDK/README.md" target="_blank" rel="noopener noreferrer">SDK reference ↗</a>.</p>
+            <p>Installed plugins live in <code>~/.turbocode/plugins/&lt;plugin-id&gt;/</code>. Run <code>/reload</code> after a change. See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.67/TurboCode/Documentation/turbocode-typescript-plugins.md" target="_blank" rel="noopener noreferrer">plugin guide ↗</a> and the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.67/TurboCodeSDK/README.md" target="_blank" rel="noopener noreferrer">SDK reference ↗</a>.</p>
         </section>
 
         <section class="docs-section" id="local-server" aria-labelledby="local-server-title">
@@ -262,7 +262,7 @@ Summarize user-visible changes first, then list fixes.</code></pre>
                 <li>
                     <h4>Start the server</h4>
                     <p>Download the <a href="#server-script">ready-to-use script</a> and point it at your model. Keep this Terminal window open.</p>
-                    <pre tabindex="0" aria-label="Terminal commands"><code>curl -LO https://raw.githubusercontent.com/granvalenti76/TurboCode/dev/Scripts/turbocode-llama-server.sh
+                    <pre tabindex="0" aria-label="Terminal commands"><code>curl -LO https://raw.githubusercontent.com/granvalenti76/TurboCode/v0.67/Scripts/turbocode-llama-server.sh
 chmod +x turbocode-llama-server.sh
 MODEL=~/models/Inkling-2-Mini-AD-IQ2_M.gguf ./turbocode-llama-server.sh</code></pre>
                     <p>To start llama-server yourself, pass at least <code>--jinja</code>, which tool calls require. The other <a href="#server-flags">recommended flags</a> explain what the script adds.</p>
@@ -315,7 +315,7 @@ MODEL=~/models/Inkling-2-Mini-AD-IQ2_M.gguf ./turbocode-llama-server.sh</code></
             <p>For image input, also download <code>mmproj-Inkling-2-Mini-BF16.gguf</code> (642 MB). Prefer the <code>AD-</code> files; the model card lists which other files load on which llama.cpp build.</p>
 
             <h3 id="server-script">Ready-to-use script</h3>
-            <p><a href="https://github.com/granvalenti76/TurboCode/blob/dev/Scripts/turbocode-llama-server.sh" target="_blank" rel="noopener noreferrer"><code>turbocode-llama-server.sh</code> ↗</a> starts llama-server with the <a href="#server-flags">recommended flags</a>. It is opinionated on purpose: one fixed set of flags gives a reproducible result, so a problem can be compared against a known setup.</p>
+            <p><a href="https://github.com/granvalenti76/TurboCode/blob/v0.67/Scripts/turbocode-llama-server.sh" target="_blank" rel="noopener noreferrer"><code>turbocode-llama-server.sh</code> ↗</a> starts llama-server with the <a href="#server-flags">recommended flags</a>. It is opinionated on purpose: one fixed set of flags gives a reproducible result, so a problem can be compared against a known setup.</p>
             <pre tabindex="0" aria-label="Terminal command with image input"><code>MODEL=~/models/Inkling-2-Mini-AD-IQ2_M.gguf \
 MMPROJ=~/models/mmproj-Inkling-2-Mini-BF16.gguf \
 ./turbocode-llama-server.sh</code></pre>
@@ -427,7 +427,7 @@ MMPROJ=~/models/mmproj-Inkling-2-Mini-BF16.gguf \
                     </tbody>
                 </table>
             </div>
-            <p>If you edit a file by hand, choose <strong>Reload Configuration</strong> in the Agents settings or relaunch the app. TurboCode never overwrites a file it cannot validate; it shows the error so you can correct it. See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.65/CONFIGURATION.md" target="_blank" rel="noopener noreferrer">full configuration reference ↗</a>.</p>
+            <p>If you edit a file by hand, choose <strong>Reload Configuration</strong> in the Agents settings or relaunch the app. TurboCode never overwrites a file it cannot validate; it shows the error so you can correct it. See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.67/CONFIGURATION.md" target="_blank" rel="noopener noreferrer">full configuration reference ↗</a>.</p>
         </section>
 
         <section class="docs-section" id="safety" aria-labelledby="safety-title">

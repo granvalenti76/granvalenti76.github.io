@@ -3,6 +3,7 @@ title: "TurboCode Changelog"
 layout: turbocode
 tc_page: changelog
 toc:
+  - { id: release-0-67, title: "0.67" }
   - { id: release-0-66, title: "0.66" }
   - { id: release-0-65, title: "0.65" }
   - { id: release-0-64, title: "0.64" }
@@ -25,71 +26,133 @@ description: Release notes for TurboCode, a compact, fast agent harness for macO
         <p>What changed in TurboCode, release by release.</p>
     </header>
 
-    <article class="changelog-release" id="release-0-66">
+    <article class="changelog-release" id="release-0-67">
         <header class="changelog-release__header">
             <div>
-                <h2>0.66</h2>
-                <p>Upcoming release · Draft</p>
+                <h2>0.67</h2>
+                <p>Current release · Released 29 November 2026</p>
             </div>
+            <a href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.67" target="_blank" rel="noopener noreferrer">View release on GitHub ↗</a>
         </header>
 
-        <p class="changelog-release__summary">TurboCode 0.66 gets the most out of llama-server, with the server’s own reasoning levels and automatic compaction, keeps a reply running while you browse other chats, reorganizes Settings, and makes Studio sturdier with line edits and a VM that survives unclean exits.</p>
+        <p class="changelog-release__summary">TurboCode 0.67 shows its plan while it works: a task list above the reply fills in step by step, in Coding and in Studio. Sessions can search the web through your own SearXNG instance or Brave, Bash stops asking approval for ordinary commands inside the workspace, and Prassitele’s sculpting skills run as Python scripts in Coding sessions.</p>
 
         <div class="changelog-release__facts">
-            <span>Server reasoning levels</span>
-            <span>Automatic compaction</span>
-            <span>Background replies</span>
-            <span>New Settings</span>
-            <span>Studio line edits</span>
+            <span>Task list</span>
+            <span>Plan and tasks skills</span>
+            <span>Web Search</span>
+            <span>Quieter Bash approvals</span>
+            <span>Prassitele scripts</span>
         </div>
 
         <section class="changelog-section">
             <h3>Features</h3>
             <ul>
-                <li><strong>Server reasoning levels.</strong> With llama-server, the composer offers exactly the reasoning levels the model’s chat template declares in <code>/props</code>, by their own names (for example None, Minimal, Low, Medium, High, Max), and sends the chosen one with each request. No server restart is needed.</li>
-                <li><strong>Automatic compaction.</strong> A llama-server conversation that passed a threshold of its context window is compacted before the next message: 80% by default, adjustable or off in <strong>Settings → Agents → Context</strong>. It never runs inside a tool loop.</li>
-                <li><strong>Better summaries.</strong> <code>/compact</code> and automatic compaction keep the first request whole, then the newest sections, and record completed tool calls as one-line receipts, so the model does not repeat reads and checks.</li>
-                <li><strong>Background replies.</strong> Opening another chat while the agent is answering no longer cancels the reply: the other chat opens read-only, and the reply keeps streaming. A dot in the sidebar marks the chat that is working, or one with an unseen reply. <strong>New Chat</strong> during a turn asks first.</li>
-                <li><strong>Reply notifications.</strong> When TurboCode is in the background, a finished reply posts a system notification with the chat title and a short excerpt. Clicking it opens the chat. Both are in <strong>Settings → General</strong>.</li>
-                <li><strong>New Settings.</strong> Ten panes in five groups (TurboCode, Intelligence, Agents, Workspaces, Trust), each opening with what it decides, plus search across every control. A new <strong>Permissions</strong> pane gathers every switch that widens access: command network, Xcode MCP, Safari MCP, and third-party plugins.</li>
-                <li><strong>Local Server settings.</strong> <strong>Settings → Providers → Local Server</strong> points the Llama profile at another running server, with the same detection as first launch. Applying it rewrites only the address, model, context window, and vision of the <code>llama</code> entry in <code>models.json</code>.</li>
-                <li><strong>MLX VLM.</strong> <code>mlx_vlm.server</code> is recognized: its loaded model is preselected and image input is on. Thinking streamed by <code>mlx_lm.server</code> is now shown.</li>
-                <li><strong>Studio in Profiles.</strong> Profiles gain a Coding/Studio switch that shows the VM tools and Studio skills. Overrides can turn off optional Studio tools and show how much context their selection takes before the first message.</li>
-                <li><strong>Line edits in Studio.</strong> <code>vm_file</code> gains <code>replace_lines</code>, which edits a range of lines from the last read instead of rewriting the whole file. A fingerprint from the read refuses edits to a file that changed since.</li>
-                <li><strong>About TurboCode.</strong> The model knows TurboCode’s version and recommended server setup, answers small talk in a conversational tone, and in Studio follows a research recipe that ends web-based answers with a short list of sources.</li>
-                <li><strong>llama-server guide and script.</strong> A new guide explains what TurboCode reads from llama-server, recommended models and flags, and how other servers are recognized. <code>Scripts/turbocode-llama-server.sh</code> starts llama-server with that configuration. See <a href="{{ '/turbocode/docs/' | relative_url }}#local-server">Local LLM server</a>.</li>
+                <li><strong>Task list.</strong> Before multi-step work the model lays out its steps in a quiet frame above the reply, with one dot per step that fills as each step finishes and a soft pulse on the step in progress. The list updates in place as work is found and is saved with the session. Reduce Motion keeps only the state changes, and every row has a VoiceOver label.</li>
+                <li><strong>Everywhere.</strong> The task list is part of every Coding and Studio session, custom profiles and custom system prompts included. Its rule sits right after Identity, in the part of the system prompt that TurboCode manages.</li>
+                <li><strong>Plan and tasks skills.</strong> Two built-in skills, <code>plan</code> and <code>tasks</code>, give the model the method behind the list: thinking an unclear request through, splitting work into one to eight checkable steps, and keeping the list current. A user skill with the same name replaces them.</li>
+                <li><strong>Suggest a task list.</strong> An opt-in switch under <strong>Settings → Agents → Behavior</strong> asks the Apple on-device model before each message whether the request needs several steps, and if so reminds the working model to use the list. A no, a timeout, or an unavailable on-device model leaves the message unchanged.</li>
+                <li><strong>Web Search.</strong> Turned on per session from a chip on the home view or on the Connectors page. It tries your SearXNG instance first and Brave’s LLM Context API when SearXNG is off or fails. Results come back as numbered sources, sized to the model’s context window. Set it up under <strong>Settings → Permissions</strong>, where both providers have a <strong>Verify</strong> button.</li>
+                <li><strong>Coding home.</strong> The Coding home view shows the connector switches for the chat about to start, like Studio’s.</li>
+                <li><strong>Prassitele scripts.</strong> The <strong>head</strong> and <strong>torso</strong> blockout skills build a whole stage with one bundled Python script in Coding sessions, with no Prassitele checkout or numpy needed. Studio sessions get versions that use only the connector. Both ask before the merge and remesh, which cannot be undone part by part.</li>
             </ul>
         </section>
 
         <section class="changelog-section">
             <h3>Fixes</h3>
             <ul>
-                <li><strong>Studio VM boot.</strong> The VM’s writable layer could be corrupted by quitting with the VM running, after which every boot failed. New layers are journaled, and TurboCode stops the VM before quitting, for up to five seconds. Use <strong>Reset</strong> once to recreate an existing layer.</li>
-                <li><strong>Studio VM errors.</strong> VM failures now name the operation that failed and its real cause, instead of an opaque gRPC error that could end the turn.</li>
-                <li><strong>Studio VM lifecycle.</strong> Starting, stopping, resetting, and running commands happen one at a time, so the VM can no longer boot twice. <strong>Stop</strong> kills a running command in the guest and reports it as interrupted, not as a timeout.</li>
-                <li><strong>Studio tool order.</strong> VM tool calls from one reply run one at a time, so a command no longer starts before the file it runs has been written.</li>
-                <li><strong>Studio write loops.</strong> A write or edit that would leave a file unchanged writes nothing and tells the model; the third in a row for the same file ends the turn. A <code>vm_file</code> call without a path asks for it instead of using the session folder.</li>
-                <li><strong>Connector calls.</strong> A local model that named a connector tool in place of the gateway operation had every call refused. Such calls are now understood, and the tool listing shows a call to copy.</li>
+                <li><strong>Bash approvals.</strong> Bash no longer asks to “rerun with external filesystem access” for commands that stay inside the workspace, such as <code>ls -la</code>. The approval card now says what was stopped (read, write, or both) and lists paths as “Outside the workspace”.</li>
+                <li><strong>Python caches.</strong> Python run through Bash no longer writes bytecode caches into <code>~/Library/Caches</code>.</li>
+                <li><strong>Prassitele torso.</strong> Torso commands always pass the x offset; without it the remesh numbers shifted and the torso was fused into a handful of quads.</li>
             </ul>
         </section>
 
         <section class="changelog-section">
             <h3>Good to know</h3>
             <ul>
-                <li><strong>License.</strong> TurboCode is now released under the GPL v3.</li>
-                <li><strong>Tools page removed.</strong> It repeated what Profiles and Settings already show. The sidebar’s Configuration section now ends with a <strong>Settings</strong> row, and Command-3 is free.</li>
-                <li><strong>Project terminal.</strong> The terminal button is hidden by default, including for existing users. Turn it on with <strong>Settings → General → Show project terminal</strong>.</li>
-                <li><strong>Sidebar.</strong> Studio now lists five chats before <strong>Show More</strong>, like Coding.</li>
-                <li><strong>Configuration.</strong> <code>config.json</code> gains an optional <code>agent.autoCompactThresholdPercent</code>; older files use the default. Profile overrides gain optional Studio fields and need no migration.</li>
+                <li><strong>Web Search privacy.</strong> Searches run on the Mac, even in Studio, so the Brave key stays in the Keychain and never enters the VM. The model sends only a query and filters, never a URL, and delegated workers never receive the tool. It is off in every new session.</li>
+                <li><strong>The <code>task_list</code> tool.</strong> It is added to every non-delegate profile, including custom ones, and is the one tool that an explicit tool selection does not remove. It touches neither the Mac nor the VM.</li>
+                <li><strong>Prompt cache.</strong> The system prompt gains the managed Task list area, so cached prompt prefixes are rebuilt once after the update.</li>
+                <li><strong>Sessions and settings.</strong> Task lists are an optional field in sessions; the session schema stays at version 1 and older sessions open unchanged. <strong>Suggest a task list</strong> is off by default, and older settings files read it as off.</li>
+                <li><strong>Bash sandbox.</strong> Commands run in their own session with <code>/dev/null</code> as standard input, and the sandbox allows writes to a closed list of harmless device nodes such as <code>/dev/tty</code>.</li>
             </ul>
         </section>
+
+        <p class="changelog-release__footer">See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.67/CHANGELOG.md" target="_blank" rel="noopener noreferrer">full changelog for v0.67</a> and <a href="https://github.com/granvalenti76/TurboCode/compare/v0.66...v0.67" target="_blank" rel="noopener noreferrer">all changes since v0.66</a>.</p>
+    </article>
+
+    <article class="changelog-release" id="release-0-66">
+        <header class="changelog-release__header">
+            <div>
+                <h2>0.66</h2>
+                <p>Previous release · Released 25 November 2026</p>
+            </div>
+            <a href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.66" target="_blank" rel="noopener noreferrer">View release on GitHub ↗</a>
+        </header>
+
+        <p class="changelog-release__summary">TurboCode 0.66 lets you write your own system prompt, with the model’s help if you like, try it in a chat and rate it, and give the agent its own name. Long local conversations compact themselves, replies keep running while you browse other chats, and Settings is reorganized around what each pane decides. TurboCode is now licensed under the GPL v3.</p>
+
+        <div class="changelog-release__facts">
+            <span>System Prompts</span>
+            <span>Agent name</span>
+            <span>Automatic compaction</span>
+            <span>Background replies</span>
+            <span>New Settings</span>
+        </div>
+
+        <section class="changelog-section">
+            <h3>Features</h3>
+            <ul>
+                <li><strong>System Prompts.</strong> A new page under Configuration. A prompt is built from blocks in fixed areas (identity, personality, communication, working method, user context, rules, examples); the tool rules, approvals, and session details stay in a locked part that TurboCode manages. The editor shows how much of the model’s context each part takes.</li>
+                <li><strong>Prompt gallery.</strong> Choose Coding, Studio, or Delegate, and click a prompt to use it for that kind of session. The prompt in use has a ring, and the TurboCode default is always there to go back to. <strong>New Prompt</strong> can start from the default, from a blank prompt, or from a Markdown file in which each <code>##</code> heading becomes a block.</li>
+                <li><strong>Try and rate.</strong> <strong>Try</strong> opens a new chat that runs a saved prompt while the profile keeps its own. A banner above the chat offers <strong>Rate…</strong> (five stars, quick reasons, a note) and <strong>Use This Prompt</strong>. Ratings belong to the version they were given to, and each card shows the current version’s average.</li>
+                <li><strong>System Prompt Builder.</strong> A skill turned on per Coding session under <strong>Connectors → Skills</strong>. The model interviews you about the prompt’s purpose, shows a draft area by area, and saves it to the library once you approve. It never overwrites a prompt or puts one in use by itself.</li>
+                <li><strong>Agent name.</strong> Name the agent and give it a sidebar icon under <strong>Settings → General → Agent</strong>. The model introduces itself by that name; the app is still TurboCode.</li>
+                <li><strong>Automatic compaction.</strong> A llama-server conversation is compacted before a send once the previous turn filled more than a set share of the context: 80% by default, adjustable or off under <strong>Settings → Agents → Context</strong>. Compaction, automatic or <code>/compact</code>, keeps the first request whole, the newest exchanges, and a one-line receipt for each completed tool call.</li>
+                <li><strong>Background replies.</strong> A reply keeps running while you open other chats; they open read-only until it finishes. A dot in the sidebar marks the chat that is working or has an unread reply, and a notification arrives when a reply finishes while TurboCode is in the background. <strong>New Chat</strong> during a reply asks before stopping it.</li>
+                <li><strong>New Settings.</strong> Ten panes in five groups (TurboCode, Intelligence, Agents, Workspaces, Trust), each opening with what it decides, plus search across every control.</li>
+                <li><strong>Server reasoning levels.</strong> Reasoning levels declared by llama-server’s <code>/props</code> are offered by their own names, such as <strong>Minimal</strong> or <strong>Max</strong>, and the composer shows the level actually sent.</li>
+                <li><strong>Local Server settings.</strong> <strong>Settings → Providers → Local Server</strong> points the local model at another running server without editing <code>models.json</code>. <code>mlx_vlm.server</code> is recognized with its loaded model and image support, and the streamed thinking of <code>mlx_lm.server</code> is now shown.</li>
+                <li><strong>Line edits in Studio.</strong> <code>vm_file</code> can replace a range of lines (<code>replace_lines</code>) instead of rewriting a whole file, and refuses an edit made against a stale read.</li>
+                <li><strong>Studio in Profiles.</strong> Profiles show Studio’s tools and skills next to Coding’s, and a profile override can turn off Studio’s optional tools.</li>
+                <li><strong>About TurboCode.</strong> The model can answer questions about TurboCode itself, keeps casual conversation casual, and in Studio follows guidance for unattended research and citing web sources.</li>
+                <li><strong>llama-server guide and script.</strong> <code>LLAMA_SERVER.md</code> explains what TurboCode reads from llama-server and which flags it expects, and <code>Scripts/turbocode-llama-server.sh</code> is a configurable launcher. See <a href="{{ '/turbocode/docs/' | relative_url }}#local-server">Local LLM server</a>.</li>
+            </ul>
+        </section>
+
+        <section class="changelog-section">
+            <h3>Fixes</h3>
+            <ul>
+                <li><strong>Studio VM boot.</strong> Studio VMs no longer fail to start after the app quits with the VM running; the writable layer is formatted with a journal.</li>
+                <li><strong>Studio VM errors.</strong> VM errors name the failing step instead of showing an opaque gRPC error, and a stopped command is no longer reported as a timeout.</li>
+                <li><strong>Studio VM lifecycle.</strong> Start, stop, reset, and commands run one at a time, and a cancelled command is killed in the VM instead of running to its timeout.</li>
+                <li><strong>Studio tool order.</strong> Tool calls of one Studio reply no longer overlap, so a command can’t start before the file it runs has been written.</li>
+                <li><strong>Studio write loops.</strong> A <code>vm_file</code> call without a path asks for one instead of acting on the session folder, and the tool no longer lets a model rewrite the same file over and over in one turn.</li>
+                <li><strong>Connector calls.</strong> A local model that sent a connector’s tool name as the operation now reaches the tool.</li>
+            </ul>
+        </section>
+
+        <section class="changelog-section">
+            <h3>Good to know</h3>
+            <ul>
+                <li><strong>License.</strong> TurboCode is licensed under the GNU General Public License v3.0 (GPL-3.0-only) instead of MIT. Third-party components keep their own licenses, listed in <code>THIRD_PARTY_NOTICES.md</code>.</li>
+                <li><strong>Prompt cache.</strong> With the default prompt and the default name, the system prompt is unchanged, so cached prefixes stay valid. A custom prompt or name changes the prompt and rebuilds the session once.</li>
+                <li><strong>Where prompts live.</strong> Saved prompts, profile assignments, ratings, and the agent’s identity are stored in <code>~/.turbocode/prompts/</code>. A chat opened with <strong>Try</strong> stores the prompt it is trying; other sessions keep their exact file format.</li>
+                <li><strong>Tools page removed.</strong> What it showed is covered by Profiles and Settings, and Command-3 is free.</li>
+                <li><strong>Project terminal.</strong> Now an opt-in setting under <strong>Settings → General → Workbench</strong>, off by default.</li>
+                <li><strong>Sidebar.</strong> Both sidebar domains show five chats per step before <strong>Show More</strong>.</li>
+                <li><strong>Configuration.</strong> Agent tuning gains an optional automatic compaction threshold; older configuration files read as the default.</li>
+            </ul>
+        </section>
+
+        <p class="changelog-release__footer">See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.66/CHANGELOG.md" target="_blank" rel="noopener noreferrer">full changelog for v0.66</a> and <a href="https://github.com/granvalenti76/TurboCode/compare/v0.65...v0.66" target="_blank" rel="noopener noreferrer">all changes since v0.65</a>.</p>
     </article>
 
     <article class="changelog-release" id="release-0-65">
         <header class="changelog-release__header">
             <div>
                 <h2>0.65</h2>
-                <p>Current release · Released 12 November 2026</p>
+                <p>Previous release · Released 12 November 2026</p>
             </div>
             <a href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.65" target="_blank" rel="noopener noreferrer">View release on GitHub ↗</a>
         </header>
