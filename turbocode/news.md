@@ -1,32 +1,70 @@
 ---
-title: "TurboCode 0.65: sets itself up"
+title: "TurboCode 0.67: shows its plan"
 layout: turbocode
 tc_page: news
 toc:
+  - { id: news-0-67, title: "0.67 · Task list" }
+  - { id: news-0-66, title: "0.66 · System Prompts" }
   - { id: news-0-65, title: "0.65 · First-launch setup" }
   - { id: news-0-64, title: "0.64 · Studio" }
   - { id: news-0-61, title: "0.61 · Dynamic routing" }
   - { id: news-0-6, title: "0.6 · Xcode integration" }
 permalink: /turbocode/news/
-description: What's new in TurboCode 0.64 and 0.65, from Studio and its Artifacts library to a first-launch setup that finds your model.
+description: What's new in TurboCode 0.66 and 0.67, from your own system prompts to a task list that shows the plan while the model works.
 ---
 
 <div class="product-news-page">
     <header class="product-news-hero">
         <div class="product-news-hero__copy">
-            <div class="crumb">turbocode / news · versions 0.64 and 0.65</div>
-            <h1>TurboCode now sets itself up.</h1>
-            <p class="product-news-hero__lead">TurboCode 0.65 finds your model on first launch and lets you follow a long run without interrupting it. It builds on 0.64, which turned Cowork into Studio.</p>
+            <div class="crumb">turbocode / news · versions 0.66 and 0.67</div>
+            <h1>TurboCode now shows its plan.</h1>
+            <p class="product-news-hero__lead">TurboCode 0.67 lays out its steps in a task list above the reply and ticks them off as it works. It can search the web, too. It builds on 0.66, which lets you write your own system prompt.</p>
             <div class="product-news-hero__meta">
                 <span>Current release</span>
-                <span>12 November 2026</span>
+                <span>29 November 2026</span>
             </div>
         </div>
     </header>
 
+    <section class="product-news-section product-news-section--intro" id="news-0-67">
+        <div class="product-news-section__label">
+            <p class="product-eyebrow">0.67 · What’s new</p>
+        </div>
+        <div class="product-news-copy">
+            <p>Before multi-step work, the model now writes its plan in a quiet frame above the reply: one dot per step, filled as each step finishes, with a soft pulse on the one in progress. The list updates as work turns up and is saved with the session. It is there in every Coding and Studio session, custom profiles and custom prompts included, and two built-in skills, <code>plan</code> and <code>tasks</code>, teach the model how to split work into steps you can check.</p>
+            <figure class="product-demo__frame">
+                <video controls playsinline preload="metadata" poster="{{ '/assets/images/turbocode/task-list-poster.jpg' | relative_url }}" aria-label="TurboCode 0.67 demo: a Studio session plans and builds a one-page website, ticking off its task list">
+                    <source src="{{ '/assets/video/turbocode-0-67-task-list.mp4' | relative_url }}" type="video/mp4">
+                    Your browser does not support embedded video.
+                </video>
+                <figcaption>A Studio session plans a coffee roastery’s web page, works through its task list, and opens the result in the Artifacts inspector.</figcaption>
+            </figure>
+            <p>Sessions can now search the web. Turn on <strong>Web Search</strong> for a chat and TurboCode asks your own SearXNG instance first, then Brave when SearXNG is off or fails, and hands the model numbered sources it can cite. Searches run on the Mac, so the Brave key never enters Studio’s VM, and the model never chooses a URL.</p>
+            <p>Bash is quieter as well: ordinary commands that stay inside the workspace, like <code>ls -la</code>, no longer ask for approval, and when one does, the card says what was stopped and which paths are outside. Prassitele’s head and torso skills now run as a single bundled Python script in Coding sessions.</p>
+            <div class="product-actions">
+                <a class="product-button product-button--primary" href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.67" target="_blank" rel="noopener noreferrer">Release v0.67</a>
+                <a class="product-button" href="{{ '/turbocode/changelog/' | relative_url }}#release-0-67">Technical changelog</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="product-news-section product-news-section--intro" id="news-0-66">
+        <div class="product-news-section__label">
+            <p class="product-eyebrow">0.66 · 25 November 2026</p>
+        </div>
+        <div class="product-news-copy">
+            <p>Version 0.66 lets you write your own system prompt. The new <strong>System Prompts</strong> page builds a prompt from blocks (identity, personality, working method, rules, and more) while TurboCode keeps the tool rules and approvals in a part it manages. <strong>Try</strong> runs a prompt in a new chat so you can rate it before using it, and the <strong>System Prompt Builder</strong> skill lets the model interview you and draft one. You can also give the agent its own name and icon.</p>
+            <p>Long llama-server conversations now compact themselves before they fill the context, a reply keeps running while you read other chats, and Settings is reorganized into ten panes you can search. TurboCode is now licensed under the GPL v3.</p>
+            <div class="product-actions">
+                <a class="product-button" href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.66" target="_blank" rel="noopener noreferrer">Release v0.66</a>
+                <a class="product-button" href="{{ '/turbocode/changelog/' | relative_url }}#release-0-66">Technical changelog</a>
+            </div>
+        </div>
+    </section>
+
     <section class="product-news-section product-news-section--intro" id="news-0-65">
         <div class="product-news-section__label">
-            <p class="product-eyebrow">0.65 · What’s new</p>
+            <p class="product-eyebrow">0.65 · 12 November 2026</p>
         </div>
         <div class="product-news-copy">
             <p>On first launch, TurboCode now looks for a model server on your Mac or at an address you type for another machine: llama-server, LM Studio, Ollama, vLLM, or Jan. With llama-server it reads the context window and vision support on its own, checks tool calls in the background, and writes the configuration only when you choose <strong>Create and Start</strong>.</p>
@@ -37,7 +75,7 @@ description: What's new in TurboCode 0.64 and 0.65, from Studio and its Artifact
             <p>While a model works, you can ask how it is going. The question never reaches the busy model: the on-device model answers in a card above the composer, from the live reasoning and tool calls. Steering messages now reach native models between tool rounds instead of at the end of the turn, and the Transcript has a <strong>Live</strong> view that shows tool calls as they stream.</p>
             <p>Studio gets bundled skills for web pages, printable documents, and slide decks, printed to PDF with the VM’s Chromium. And the app has a calmer look: a terracotta accent, serif titles, and a choice of translucent or solid sidebar.</p>
             <div class="product-actions">
-                <a class="product-button product-button--primary" href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.65" target="_blank" rel="noopener noreferrer">Release v0.65</a>
+                <a class="product-button" href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.65" target="_blank" rel="noopener noreferrer">Release v0.65</a>
                 <a class="product-button" href="{{ '/turbocode/changelog/' | relative_url }}#release-0-65">Technical changelog</a>
             </div>
         </div>
