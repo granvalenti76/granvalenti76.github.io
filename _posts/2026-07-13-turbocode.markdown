@@ -17,6 +17,17 @@ image: /assets/images/turbocode/studio-home.png
 projects: true
 star: true
 featured: false
+project_tagline: A compact, fast agent harness for macOS. It runs on a model you host, and asks before it touches your files.
+project_icon: /assets/images/turbocode-logo-provisional.png
+project_image: /assets/images/turbocode/projects-card.jpg
+project_image_alt: TurboCode Studio home, with capability cards and the composer
+project_image_position: 15% 50%
+project_status: v0.67
+project_platform: macOS · Swift · local models
+project_links:
+  - { label: Docs, url: /turbocode/docs/ }
+  - { label: News, url: /turbocode/news/ }
+  - { label: GitHub, url: "https://github.com/granvalenti76/TurboCode" }
 tag:
   - swift
   - swiftui

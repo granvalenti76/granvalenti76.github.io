@@ -1,0 +1,207 @@
+---
+title: "Prassitele"
+layout: prassitele
+date: 2026-12-07
+image: /assets/prassitele/vp-bust-clean.jpg
+projects: true
+star: true
+featured: false
+project_tagline: A digital sculpting app. It works on very dense meshes, more than sixty million polygons, without lag.
+project_icon: /assets/prassitele/icon-256.png
+project_image: /assets/prassitele/vp-bust-clean.jpg
+project_image_alt: A long-haired bust in armour, sculpted in Prassitele
+project_image_position: 50% 30%
+project_status: beta · v0.1.0
+project_platform: macOS · Linux · WebGPU
+project_links:
+  - { label: The article, url: /prassitele-sculpting/ }
+  - { label: GitHub, url: "https://github.com/granvalenti76/prassitele" }
+category: project
+author: granvalenti
+description: A digital sculpting app for macOS and Linux that subdivides on the GPU up to 66 million quads, with a built-in MCP server so an agent can rough out the block while the form stays yours. Free software, GPL-3.0.
+tag:
+  - prassitele
+  - digital sculpting
+  - open source
+  - webgpu
+---
+
+<div class="menubar">
+  <div class="lights"><i></i><i></i><i></i></div>
+  <a class="home" href="{{ '/' | relative_url }}" aria-label="Home, granvalenti.art"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 7.2 8 2.6l5.5 4.6M4 6v7.4h3v-4h2v4h3V6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg><span>granvalenti.art</span></a>
+  <a class="app" href="#" aria-label="Prassitele, back to top"><img src="/assets/prassitele/icon-64.png" alt=""><span class="name">PRASSITELE</span></a>
+  <span class="betaw"><button class="beta" type="button" aria-describedby="betatip">beta</button><span class="betatip" id="betatip" role="tooltip">The main parts work. It will take me a couple of months to make it what I have in mind.</span></span>
+  <a href="#workflow">Workflow</a>
+  <a href="#density">Density</a>
+  <a href="#hands">Brushes</a>
+  <a href="#studies">Studies</a>
+  <a href="#agents">Agents</a>
+  <a href="#install">Install</a>
+  <div class="right">
+    <a class="tbtn" href="https://github.com/granvalenti76/prassitele">GitHub</a>
+    <a class="tbtn on" href="#install">Get it</a>
+  </div>
+</div>
+
+<header class="sub" id="sub">
+  <div class="layer"><img src="/assets/prassitele/vp-blockout-clean.jpg" alt="A terracotta head blockout"></div>
+  <div class="layer wire" id="wire"></div>
+  <div class="layer sweep" id="sweep"></div>
+  <div class="layer bust"><img src="/assets/prassitele/vp-bust-clean.jpg" alt="A detailed bust"></div>
+  <div class="layer shade"></div>
+  <div class="copy">
+    <span class="chip"><b>v0.1.0</b> free software · GPL-3.0 · no subscription</span>
+    <h1>From a thousand quads to <span>sixty-six million.</span></h1>
+    <p class="lede">Prassitele subdivides on the GPU: a 1k sphere to 66 million quads in about two tenths of a second, and the brush stays light. An agent can rough out the block; the form stays yours.</p>
+    <div class="cta"><a class="tbtn on" href="#install">Run from source</a><a class="tbtn" href="#workflow">See the workflow ↓</a></div>
+  </div>
+  <span class="tag2">Detail lives up here · 722,528 quads</span>
+  <div class="geo">
+    <h5>Geometry</h5>
+    <div class="row">Level <span class="lv" id="lv">1</span></div>
+    <div class="btns"><div class="b" id="unsub">Unsubdivide</div><div class="b subd" id="subd">Subdivide</div></div>
+    <div class="count"><span id="qc">1,014</span><small>quads, Catmull-Clark level</small></div>
+    <div class="bar"><b id="qb"></b></div>
+  </div>
+  <p class="cap">Counts are the real Catmull-Clark levels of the 1,014-quad sphere (×4 per level). The wireframe is schematic, drawn over a screenshot.</p>
+</header>
+<section class="flow" id="workflow">
+  <h2>The agent blocks out. <span>You sculpt.</span></h2>
+<div class="window">
+    <div class="toolbar">
+      <div class="tbtn step on" data-i="0">1 · Agent<small>guides</small></div>
+      <div class="tbtn step" data-i="1">2 · You<small>form</small></div>
+      <div class="tbtn step" data-i="2">3 · Detail<small>density</small></div>
+      <div class="sep"></div>
+      <div class="tbtn red">Add</div>
+      <div class="slider" style="--v:55%"><span>Size</span><span>64</span></div>
+      <div class="slider" style="--v:25%"><span>Intensity</span><span>25</span></div>
+    </div>
+    <div class="stage vid" id="stage">
+      <video class="clip" id="clip" muted playsinline preload="auto" poster="/assets/prassitele/video/agent-guides-poster.jpg" aria-label="TurboCode asks Prassitele for idealized head guides; the agent draws them on the sphere">
+        <source src="/assets/prassitele/video/agent-guides.mp4" type="video/mp4">
+      </video>
+      <div class="vp">
+        <img src="/assets/prassitele/vp-head-stylized-clean.jpg" alt="A stylised head sculpted by hand in Prassitele" style="--fo:51% 42%">
+        <img src="/assets/prassitele/vp-bust-clean.jpg" alt="A detailed bust with hair and armour plates" style="--fo:50% 30%">
+        <span class="who" id="who">Your hands</span>
+        <span class="hud" id="hud">Mesh 0 · 148,310 quads · level 1/1</span>
+      </div>
+    </div>
+  </div>
+  
+  <p class="stage-note">Step 1 is a screen recording, edited: the prompt is sent in TurboCode and the agent draws the guides in Prassitele through its connector. Steps 2 and 3 are viewport screenshots of two other sculptures, shown as they are.</p>
+</section>
+
+<main>
+  <details class="panel" open id="density">
+    <summary>Geometry<span>64M polygons · GPU</span></summary>
+    <div class="pbody">
+      <div>
+        <h2>Dense meshes, <span>light brush.</span></h2>
+        <p>Brushes and subdivision run on the GPU. A stroke costs as much as the vertices it touches, not the whole mesh, so the brush feels the same at a thousand quads and at tens of millions.</p>
+        <p>Subdivision levels stay linked: drop to level 1 to move the jaw, and the pores above follow.</p>
+        <div class="meter">
+          <div>Bust<i style="--w:59%"></i><b>722k</b></div>
+          <div>Second bust<i style="--w:68%"></i><b>1.95M</b></div>
+          <div>Ceiling<i style="--w:100%"></i><b>64M</b></div>
+          <small>Quad counts from the screenshots on this page, on a log scale from 1k to the 64M ceiling. Tested on a MacBook with an M4 chip and 16 GB.</small>
+        </div>
+      </div>
+      <figure><img src="/assets/prassitele/app-bust-cb.jpg" alt="Prassitele with a bust and the Meshes panel"></figure>
+    </div>
+  </details>
+
+  <details class="panel" open id="hands">
+    <summary>Brush<span>ZBrush key map</span></summary>
+    <div class="pbody">
+      <figure><img src="/assets/prassitele/app-head-stylized.jpg" alt="A stylized head in Prassitele"></figure>
+      <div>
+        <h2>Left ZBrush? <span>Keep your fingers.</span></h2>
+        <p>Navigation and shortcuts follow ZBrush's. The brushes are few and calibrated against real clay: Clay Build, Clay, Clay Strips, Standard, Move, DamStandard, Polish, Nudge, Inflate, plus Smooth and Mask.</p>
+        <div class="keys">
+          <div><b>S U O</b>size, intensity, falloff</div>
+          <div><b>B C B</b>Clay Build</div>
+          <div><b>B D S</b>DamStandard</div>
+          <div><b>Shift</b>smooth</div>
+          <div><b>Alt</b>subtract</div>
+          <div><b>Cmd</b>mask</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <details class="panel" open id="studies">
+    <summary>Meshes<span>3 sessions · 7 studies · names and counts as in the app</span></summary>
+    <div class="pbody studies">
+      <div class="intro">
+        <h2>Straight from <span>the viewport.</span></h2>
+        <p>Sculptures made in Prassitele, shown the way the app shows them: the viewport's own clay shader, no offline render. The moving tiles are recordings of three sculpting sessions replayed in the app (Session → Play), sped up where marked; the stills are crops of screenshots. Click a tile to see it larger.</p>
+      </div>
+      <div class="collage" id="collage">
+        <figure class="t big" tabindex="0" style="grid-area:1/1/7/9;--op:50% 30%"><video muted loop playsinline preload="metadata" poster="/assets/prassitele/collage/bust-hair.jpg" aria-label="Replay: hair strands carved into a male head with DamStandard"><source src="/assets/prassitele/collage/bust-hair.mp4" type="video/mp4"></video><figcaption class="tc"><b>Sphere copy</b><span>259,584 quad</span><i class="rp">replay ×2</i></figcaption><s class="pg"></s></figure>
+        <figure class="t" tabindex="0" style="grid-area:1/9/4/13;--op:50% 35%"><video muted loop playsinline preload="metadata" poster="/assets/prassitele/collage/woman-hair.jpg" aria-label="Replay: close-up of a woman's swept-back hair being sculpted"><source src="/assets/prassitele/collage/woman-hair.mp4" type="video/mp4"></video><figcaption class="tc"><b>head copy</b><span>336,640 quad</span><i class="rp">replay ×1.25</i></figcaption><s class="pg"></s></figure>
+        <figure class="t" tabindex="0" data-slot style="grid-area:4/9/7/11"></figure>
+        <figure class="t" tabindex="0" data-slot style="grid-area:4/11/7/13"></figure>
+        <figure class="t" tabindex="0" style="grid-area:7/1/11/4"><video muted loop playsinline preload="metadata" poster="/assets/prassitele/collage/stylised.jpg" aria-label="Replay: a stylised head going from soft blockout to brow, nose and ears"><source src="/assets/prassitele/collage/stylised.mp4" type="video/mp4"></video><figcaption class="tc"><b>Sphere copy</b><span>64,896 quad</span><i class="rp">replay ×3</i></figcaption><s class="pg"></s></figure>
+        <figure class="t" tabindex="0" data-slot style="grid-area:7/4/11/6"></figure>
+        <figure class="t" tabindex="0" style="grid-area:7/6/11/9;--op:50% 45%"><video muted loop playsinline preload="metadata" poster="/assets/prassitele/collage/bust-nose.jpg" aria-label="Replay: nostrils and the bridge of the nose, seen from below and close up"><source src="/assets/prassitele/collage/bust-nose.mp4" type="video/mp4"></video><figcaption class="tc"><b>Sphere copy</b><span>259,584 quad</span><i class="rp">replay ×1.5</i></figcaption><s class="pg"></s></figure>
+        <figure class="t" tabindex="0" style="grid-area:7/9/11/13;--op:60% 40%"><video muted loop playsinline preload="metadata" poster="/assets/prassitele/collage/bust-profile.jpg" aria-label="Replay: profile of a male bust, neck and jaw worked while the camera orbits"><source src="/assets/prassitele/collage/bust-profile.mp4" type="video/mp4"></video><figcaption class="tc"><b>Sphere copy</b><span>259,584 quad</span><i class="rp">replay ×2.5</i></figcaption><s class="pg"></s></figure>
+        <figure class="t" tabindex="0" data-slot style="grid-area:11/1/15/4"></figure>
+        <figure class="t" tabindex="0" style="grid-area:11/4/15/8;--op:50% 40%"><video muted loop playsinline preload="metadata" poster="/assets/prassitele/collage/bust-turn.jpg" aria-label="Orbiting the finished male bust, from the nose out to the whole bust"><source src="/assets/prassitele/collage/bust-turn.mp4" type="video/mp4"></video><figcaption class="tc"><b>Sphere copy</b><span>259,584 quad</span><i>real time</i></figcaption><s class="pg"></s></figure>
+        <figure class="t" tabindex="0" style="grid-area:11/8/15/11;--op:45% 50%"><video muted loop playsinline preload="metadata" poster="/assets/prassitele/collage/woman-turn.jpg" aria-label="Orbiting the finished woman's head"><source src="/assets/prassitele/collage/woman-turn.mp4" type="video/mp4"></video><figcaption class="tc"><b>head copy</b><span>336,640 quad</span><i>real time</i></figcaption><s class="pg"></s></figure>
+        <figure class="t" tabindex="0" data-slot style="grid-area:11/11/15/13"></figure>
+      </div>
+    </div>
+    <dialog class="lb" id="lb"><button class="tbtn x" id="lbx" aria-label="Close">Close</button><div class="m" id="lbm"></div><div class="tc" id="lbc"></div></dialog>
+  </details>
+
+  <details class="panel" open id="agents">
+    <summary>Agent Server (MCP)<span>31 tools · 127.0.0.1</span></summary>
+    <div class="pbody">
+      <div>
+        <h2>The agent prepares. <span>You decide.</span></h2>
+        <p>An MCP server is built in. Claude, OpenAI's agents, TurboCode or a local model through LM Studio can look at the scene and shape it with tools in millimetres, while Stop and Undo stay on screen.</p>
+        <div class="pairs">
+          <div class="a"><b>Agent</b>Blockout of a head or a torso, from parts</div>
+          <div class="h"><b>You</b>Form, gesture, character</div>
+          <div class="a"><b>Agent</b>Trace guides from a reference photo</div>
+          <div class="h"><b>You</b>Every brush stroke that matters</div>
+          <div class="a"><b>Agent</b>Measure how far you are from the photo</div>
+          <div class="h"><b>You</b>Decide whether that matters</div>
+        </div>
+      </div>
+      <figure><img src="/assets/prassitele/app-blockout.jpg" alt="A terracotta blockout"></figure>
+    </div>
+  </details>
+
+  <details class="panel" open id="install">
+    <summary>Session<span>install · cost</span></summary>
+    <div class="pbody" style="align-items:start">
+      <div>
+        <img class="appicon" src="/assets/prassitele/icon-256.png" alt="The Prassitele app icon: a marble figure crossed by a blue S">
+        <h2>Free. <span>Not rented.</span></h2>
+        <p>GPL-3.0, no subscription, no account. OBJ in and out.</p>
+        <div class="price">
+          <div><b>€0</b>per month</div>
+          <div><b>0</b>accounts</div>
+          <div><b>GPL</b>v3 or later</div>
+        </div>
+      </div>
+      <div>
+        <pre><span class="c"># no packaged release yet</span>
+git clone https://github.com/granvalenti76/prassitele
+cd prassitele && npm install
+npm run dev</pre>
+        <ul class="req">
+          <li><span>GPU</span><span>WebGPU support</span></li>
+          <li><span>macOS</span><span>Apple Silicon recommended</span></li>
+          <li><span>Linux</span><span>From source</span></li>
+          <li><span>Windows</span><span>Not tried yet</span></li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</main>
+
+<footer><span>© 2026 {{ site.title }} · Prassitele, after Praxiteles</span><span>ZBrush is a trademark of its owner; Prassitele is independent.</span></footer>
