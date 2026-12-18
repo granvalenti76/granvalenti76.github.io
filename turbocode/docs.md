@@ -16,7 +16,7 @@ description: Install TurboCode, learn the session workflow and main features, an
 
 <div class="docs-page">
         <header class="docs-header">
-            <div class="crumb">turbocode / documentation · version 0.67</div>
+            <div class="crumb">turbocode / documentation · version 0.68</div>
             <h1>Using TurboCode</h1>
             <p class="docs-header__lead">Install the app, connect a model, and run your first task in Coding or Studio.</p>
             <div class="docs-paths">
@@ -59,7 +59,7 @@ brew uninstall --cask turbocode</code></pre>
             <p><strong>Create and Start</strong> writes <code>models.json</code> with the chosen server as the <code>llama</code> entry. An existing file is never overwritten, and every value stays editable in Settings.</p>
 
             <h3 id="backends">Choose a backend</h3>
-            <p>The backend can change between profiles. The workspace, conversation, tools, and review stay in TurboCode. The composer lists On-device, Codex, Llama, and DeepSeek, followed by your custom profiles.</p>
+            <p>The backend can change between profiles. The workspace, conversation, tools, and review stay in TurboCode. The composer lists On-device, Codex, Llama, DeepSeek, and Anthropic, followed by your custom profiles.</p>
             <div class="docs-table" role="region" aria-label="Model backends" tabindex="0">
                 <table>
                     <thead>
@@ -70,6 +70,7 @@ brew uninstall --cask turbocode</code></pre>
                         <tr><th scope="row">Llama</th><td>Longer agentic work on your own hardware. The recommended local backend.</td><td>Run <code>llama-server</code>. See <a href="#local-server">Local LLM server</a>.</td></tr>
                         <tr><th scope="row">OpenAI Codex</th><td>Tasks that need a frontier model.</td><td>Install the Codex CLI, select the profile, and sign in through the browser when asked.</td></tr>
                         <tr><th scope="row">DeepSeek</th><td>Tasks that need a frontier model.</td><td>Add your API key in <strong>Settings → Providers</strong>. It is stored in the macOS Keychain.</td></tr>
+                        <tr><th scope="row">Anthropic</th><td>Claude models, with effort chosen in the composer.</td><td>Add your API key in <strong>Settings → Providers</strong>, then choose a model and a context window there. The key is stored in the macOS Keychain.</td></tr>
                     </tbody>
                 </table>
             </div>
@@ -183,7 +184,7 @@ Summarize user-visible changes first, then list fixes.</code></pre>
                 <li><strong>Xcode ACP agent</strong> makes TurboCode available inside Xcode. In Coding Intelligence settings, choose <strong>Add an ACP Agent</strong>, name it <code>TurboCode</code>, set the executable to the path below, and leave the interpreter empty.</li>
             </ul>
             <pre tabindex="0" aria-label="ACP helper path"><code>/Applications/TurboCode.app/Contents/Helpers/turbocode-acp</code></pre>
-            <p>Apple on-device does not receive Xcode build or test tools. See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.67/ACP_AGENT_SETUP.md" target="_blank" rel="noopener noreferrer">ACP setup guide ↗</a> for the full procedure.</p>
+            <p>Apple on-device does not receive Xcode build or test tools. See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.68/ACP_AGENT_SETUP.md" target="_blank" rel="noopener noreferrer">ACP setup guide ↗</a> for the full procedure.</p>
 
             <h3 id="delegation">Delegation: Coordinator → Worker</h3>
             <p>A capable model can plan a task and hand subtasks to a smaller local model, which keeps frontier usage down while the coordinator stays responsible for the final answer.</p>
@@ -192,7 +193,7 @@ Summarize user-visible changes first, then list fixes.</code></pre>
                 <li>In <strong>Agent Team</strong>, configure up to four workers, each with its own model, tools, name, and role description.</li>
                 <li>Optionally, turn off <strong>All tools</strong> under <strong>Worker tools</strong> to narrow what a worker can do. An empty selection creates a text-only worker.</li>
             </ol>
-            <p>DeepSeek, Codex, Llama, and custom on-device profiles can coordinate. Llama, DeepSeek, and on-device models can work as workers.</p>
+            <p>DeepSeek, Anthropic, Codex, Llama, and custom on-device profiles can coordinate. Llama, DeepSeek, and on-device models can work as workers.</p>
 
             <h3 id="routing">Dynamic routing</h3>
             <p>Small models work better with fewer tools. Dynamic routing uses a small on-device model, AnchorSignal, to match each request to one tool package: implementation, workspace inspection, search, Git, Xcode, guidance, or conversation. It can only narrow what the profile already allows.</p>
@@ -219,7 +220,7 @@ Summarize user-visible changes first, then list fixes.</code></pre>
             <p><strong>Artifacts.</strong> The <strong>Artifacts</strong> item in the sidebar collects what every session placed in <code>/out</code>, one card per session. The inspector beside the chat shows the session’s files and opens servers the agent left running as a live page. A server must listen on <code>0.0.0.0</code> on a port from 1024 up to be reachable from the Mac.</p>
             <p><strong>Vision.</strong> Models with vision can look at images inside the VM, such as a screenshot of a page they just built. Images you drop in the chat reach only the model; the VM can open them only if they are also in the shared folder.</p>
             <p><strong>Skills.</strong> Studio bundles <code>studio-web-design</code>, <code>studio-documents</code>, and <code>studio-presentations</code>, loaded only when needed. Documents and decks are printed to PDF with the VM’s Chromium. A user skill with the same name replaces the bundled one.</p>
-            <p>Studio works with the on-device, Llama, and DeepSeek profiles. Codex runs its own shell on the Mac, so it is not available in Studio.</p>
+            <p>Studio works with the on-device, Llama, DeepSeek, and Anthropic profiles. Codex runs its own shell on the Mac, so it is not available in Studio.</p>
 
             <h3 id="connectors">Connectors</h3>
             <p>A connector lets a session work with another app on your Mac through that app’s own MCP server on <code>127.0.0.1</code>. Connectors are off by default and are enabled one session at a time from <strong>Connectors</strong> in the sidebar or from the Studio home; enabling one is the consent for its calls. Delegated workers and Codex never receive them.</p>
@@ -230,7 +231,7 @@ Summarize user-visible changes first, then list fixes.</code></pre>
 
             <h3 id="plugins">TypeScript plugins</h3>
             <p>Plugins add typed tools and custom response widgets. Each one is a Node.js project built with <code>@granvalenti/turbocode-sdk</code>, and it runs as a separate process. TurboCode keeps control of approvals, workspace access, timeouts, and process lifecycle.</p>
-            <p>Installed plugins live in <code>~/.turbocode/plugins/&lt;plugin-id&gt;/</code>. Run <code>/reload</code> after a change. See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.67/TurboCode/Documentation/turbocode-typescript-plugins.md" target="_blank" rel="noopener noreferrer">plugin guide ↗</a> and the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.67/TurboCodeSDK/README.md" target="_blank" rel="noopener noreferrer">SDK reference ↗</a>.</p>
+            <p>Installed plugins live in <code>~/.turbocode/plugins/&lt;plugin-id&gt;/</code>. Run <code>/reload</code> after a change. See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.68/TurboCode/Documentation/turbocode-typescript-plugins.md" target="_blank" rel="noopener noreferrer">plugin guide ↗</a> and the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.68/TurboCodeSDK/README.md" target="_blank" rel="noopener noreferrer">SDK reference ↗</a>.</p>
         </section>
 
         <section class="docs-section" id="local-server" aria-labelledby="local-server-title">
@@ -262,7 +263,7 @@ Summarize user-visible changes first, then list fixes.</code></pre>
                 <li>
                     <h4>Start the server</h4>
                     <p>Download the <a href="#server-script">ready-to-use script</a> and point it at your model. Keep this Terminal window open.</p>
-                    <pre tabindex="0" aria-label="Terminal commands"><code>curl -LO https://raw.githubusercontent.com/granvalenti76/TurboCode/v0.67/Scripts/turbocode-llama-server.sh
+                    <pre tabindex="0" aria-label="Terminal commands"><code>curl -LO https://raw.githubusercontent.com/granvalenti76/TurboCode/v0.68/Scripts/turbocode-llama-server.sh
 chmod +x turbocode-llama-server.sh
 MODEL=~/models/Inkling-2-Mini-AD-IQ2_M.gguf ./turbocode-llama-server.sh</code></pre>
                     <p>To start llama-server yourself, pass at least <code>--jinja</code>, which tool calls require. The other <a href="#server-flags">recommended flags</a> explain what the script adds.</p>
@@ -315,7 +316,7 @@ MODEL=~/models/Inkling-2-Mini-AD-IQ2_M.gguf ./turbocode-llama-server.sh</code></
             <p>For image input, also download <code>mmproj-Inkling-2-Mini-BF16.gguf</code> (642 MB). Prefer the <code>AD-</code> files; the model card lists which other files load on which llama.cpp build.</p>
 
             <h3 id="server-script">Ready-to-use script</h3>
-            <p><a href="https://github.com/granvalenti76/TurboCode/blob/v0.67/Scripts/turbocode-llama-server.sh" target="_blank" rel="noopener noreferrer"><code>turbocode-llama-server.sh</code> ↗</a> starts llama-server with the <a href="#server-flags">recommended flags</a>. It is opinionated on purpose: one fixed set of flags gives a reproducible result, so a problem can be compared against a known setup.</p>
+            <p><a href="https://github.com/granvalenti76/TurboCode/blob/v0.68/Scripts/turbocode-llama-server.sh" target="_blank" rel="noopener noreferrer"><code>turbocode-llama-server.sh</code> ↗</a> starts llama-server with the <a href="#server-flags">recommended flags</a>. It is opinionated on purpose: one fixed set of flags gives a reproducible result, so a problem can be compared against a known setup.</p>
             <pre tabindex="0" aria-label="Terminal command with image input"><code>MODEL=~/models/Inkling-2-Mini-AD-IQ2_M.gguf \
 MMPROJ=~/models/mmproj-Inkling-2-Mini-BF16.gguf \
 ./turbocode-llama-server.sh</code></pre>
@@ -427,7 +428,7 @@ MMPROJ=~/models/mmproj-Inkling-2-Mini-BF16.gguf \
                     </tbody>
                 </table>
             </div>
-            <p>If you edit a file by hand, choose <strong>Reload Configuration</strong> in the Agents settings or relaunch the app. TurboCode never overwrites a file it cannot validate; it shows the error so you can correct it. See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.67/CONFIGURATION.md" target="_blank" rel="noopener noreferrer">full configuration reference ↗</a>.</p>
+            <p>If you edit a file by hand, choose <strong>Reload Configuration</strong> in the Agents settings or relaunch the app. TurboCode never overwrites a file it cannot validate; it shows the error so you can correct it. See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.68/CONFIGURATION.md" target="_blank" rel="noopener noreferrer">full configuration reference ↗</a>.</p>
         </section>
 
         <section class="docs-section" id="safety" aria-labelledby="safety-title">

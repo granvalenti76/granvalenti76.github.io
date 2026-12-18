@@ -3,6 +3,7 @@ title: "TurboCode Changelog"
 layout: turbocode
 tc_page: changelog
 toc:
+  - { id: release-0-68, title: "0.68" }
   - { id: release-0-67, title: "0.67" }
   - { id: release-0-66, title: "0.66" }
   - { id: release-0-65, title: "0.65" }
@@ -26,11 +27,68 @@ description: Release notes for TurboCode, a compact, fast agent harness for macO
         <p>What changed in TurboCode, release by release.</p>
     </header>
 
+    <article class="changelog-release" id="release-0-68">
+        <header class="changelog-release__header">
+            <div>
+                <h2>0.68</h2>
+                <p>Current release · Released 18 December 2026</p>
+            </div>
+            <a href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.68" target="_blank" rel="noopener noreferrer">View release on GitHub ↗</a>
+        </header>
+
+        <p class="changelog-release__summary">TurboCode 0.68 runs Claude models through Anthropic’s own Messages API, with effort chosen from the composer. Hosted providers need only a key in Settings: you pick Anthropic and DeepSeek models from your account’s own list. While a model reasons, the chat says what it is considering and how long the turn has taken.</p>
+
+        <div class="changelog-release__facts">
+            <span>Anthropic</span>
+            <span>Model choice in Settings</span>
+            <span>Reasoning captions</span>
+            <span>Elapsed turn time</span>
+            <span>Tool call recovery</span>
+        </div>
+
+        <section class="changelog-section">
+            <h3>Features</h3>
+            <ul>
+                <li><strong>Anthropic.</strong> Add your key under <strong>Settings → Providers</strong> and use Claude in the composer, in built-in and custom profiles, as a delegating model, and in Studio. The built-in entry starts on Claude Haiku 5.5.</li>
+                <li><strong>Anthropic model.</strong> Settings lists the models your key can reach, with their effort levels and whether thinking can be turned off. The composer offers those levels, and hides Off for a model that cannot turn thinking off.</li>
+                <li><strong>Anthropic context window.</strong> Set it from 50,000 to 200,000 tokens. Automatic compaction, <code>/compact</code>, and the composer’s Context gauge follow it, so a chat can stay below Haiku’s higher-priced tier past 100,000 tokens.</li>
+                <li><strong>Live reasoning captions.</strong> While a model reasons, the Apple on-device model describes in one short phrase what it is considering, beside a small animated wave. Captions are never saved or sent to the working model.</li>
+                <li><strong>Elapsed time.</strong> A timer beside the live reasoning counts the whole turn, tools included, and keeps counting when you switch chats.</li>
+                <li><strong>DeepSeek model.</strong> Settings lists the models your DeepSeek key can reach and writes your choice into <code>models.json</code>.</li>
+                <li><strong>Toolbar.</strong> It is now transparent, and chat text fades out beneath its buttons. The delegated task activity button sits with the other inspector controls on the right.</li>
+            </ul>
+        </section>
+
+        <section class="changelog-section">
+            <h3>Fixes</h3>
+            <ul>
+                <li><strong>Malformed tool calls.</strong> A tool call with malformed arguments, such as a missing required field, gets a corrective answer inside the turn, so the model can call again. After two corrections in a row for the same tool, the turn ends as before.</li>
+                <li><strong>Continue after a failure.</strong> A turn ended by a tool call failure stays in the saved conversation, so “continue” reaches a model that still knows the request.</li>
+                <li><strong>Bash results.</strong> Results are no longer reported as incomplete because of the banner <code>log stream</code> prints before its first record.</li>
+                <li><strong>Removed models.</strong> A DeepSeek or Anthropic entry removed from <code>models.json</code> no longer comes back at the next launch.</li>
+            </ul>
+        </section>
+
+        <section class="changelog-section">
+            <h3>Good to know</h3>
+            <ul>
+                <li><strong>Editorial Desk is off by default.</strong> This applies to existing users too, so its toolbar button and file actions are hidden after the update. Turn it back on with <strong>Settings → Editorial Desk → Enable Editorial Desk</strong>. Drafts, sections, and article types are kept.</li>
+                <li><strong>Anthropic limits.</strong> The key is stored in the macOS Keychain. Anthropic is not offered as a delegated worker yet.</li>
+                <li><strong>Reasoning captions.</strong> They need Apple Intelligence. Without it, or when the on-device model is the one answering, the plain “Reasoning” label stays. Captions refresh at most every 4 seconds, and Reduce Motion stops the animation.</li>
+                <li><strong>Restoring a hosted entry.</strong> <code>~/.turbocode/offered-models.json</code> records which built-in hosted entries were already added. Delete an id there to restore its entry at the next launch. The local <code>llama</code> entry is always restored.</li>
+                <li><strong>OpenAI settings.</strong> The unused OpenAI key and URL settings are gone; OpenAI is reached through the Codex ChatGPT login.</li>
+                <li><strong>First launch.</strong> This build is ad-hoc signed and not notarized. If macOS blocks it, approve it in <strong>System Settings → Privacy &amp; Security</strong>, or right-click the app and choose <strong>Open</strong>.</li>
+            </ul>
+        </section>
+
+        <p class="changelog-release__footer">See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.68/CHANGELOG.md" target="_blank" rel="noopener noreferrer">full changelog for v0.68</a> and <a href="https://github.com/granvalenti76/TurboCode/compare/v0.67...v0.68" target="_blank" rel="noopener noreferrer">all changes since v0.67</a>.</p>
+    </article>
+
     <article class="changelog-release" id="release-0-67">
         <header class="changelog-release__header">
             <div>
                 <h2>0.67</h2>
-                <p>Current release · Released 29 November 2026</p>
+                <p>Previous release · Released 29 November 2026</p>
             </div>
             <a href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.67" target="_blank" rel="noopener noreferrer">View release on GitHub ↗</a>
         </header>
