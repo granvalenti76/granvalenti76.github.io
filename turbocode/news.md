@@ -1,8 +1,9 @@
 ---
-title: "TurboCode 0.67: shows its plan"
+title: "TurboCode 0.68: runs Claude"
 layout: turbocode
 tc_page: news
 toc:
+  - { id: news-0-68, title: "0.68 · Claude models" }
   - { id: news-0-67, title: "0.67 · Task list" }
   - { id: news-0-66, title: "0.66 · System Prompts" }
   - { id: news-0-65, title: "0.65 · First-launch setup" }
@@ -10,25 +11,41 @@ toc:
   - { id: news-0-61, title: "0.61 · Dynamic routing" }
   - { id: news-0-6, title: "0.6 · Xcode integration" }
 permalink: /turbocode/news/
-description: What's new in TurboCode 0.66 and 0.67, from your own system prompts to a task list that shows the plan while the model works.
+description: What's new in TurboCode 0.67 and 0.68, from a task list that shows the plan to Claude models and live reasoning captions.
 ---
 
 <div class="product-news-page">
     <header class="product-news-hero">
         <div class="product-news-hero__copy">
-            <div class="crumb">turbocode / news · versions 0.66 and 0.67</div>
-            <h1>TurboCode now shows its plan.</h1>
-            <p class="product-news-hero__lead">TurboCode 0.67 lays out its steps in a task list above the reply and ticks them off as it works. It can search the web, too. It builds on 0.66, which lets you write your own system prompt.</p>
+            <div class="crumb">turbocode / news · versions 0.67 and 0.68</div>
+            <h1>TurboCode now runs Claude.</h1>
+            <p class="product-news-hero__lead">TurboCode 0.68 brings Claude models to Coding and Studio with your own Anthropic key, and tells you what a model is considering while it reasons. It builds on 0.67, which shows the plan as a task list.</p>
             <div class="product-news-hero__meta">
                 <span>Current release</span>
-                <span>29 November 2026</span>
+                <span>18 December 2026</span>
             </div>
         </div>
     </header>
 
+    <section class="product-news-section product-news-section--intro" id="news-0-68">
+        <div class="product-news-section__label">
+            <p class="product-eyebrow">0.68 · What’s new</p>
+        </div>
+        <div class="product-news-copy">
+            <p>Add your Anthropic key under <strong>Settings → Providers</strong> and Claude joins the composer, your profiles, and Studio. Settings lists the models your key can reach, and the composer offers the effort levels each one supports. You also choose the context window, from 50,000 to 200,000 tokens, and long chats compact themselves to stay inside it. DeepSeek gets the same model list, so neither provider needs a hand-edited file.</p>
+            <p>Reasoning is easier to follow. While a model thinks, the Apple on-device model describes in a short phrase what it is considering, next to a small animated wave and the elapsed time of the whole turn. Captions are never saved or sent to the working model, and they need Apple Intelligence; without it, the plain “Reasoning” label stays.</p>
+            <p>Failed tool calls are less disruptive, too. When a model sends malformed arguments, TurboCode tells it what was wrong inside the same turn so it can try again, and if a turn does end that way, “continue” picks up with the request still in the conversation.</p>
+            <p>One thing to know before you update: <strong>Editorial Desk</strong> is now optional and off by default, for existing users too. Your drafts are kept, and you can turn it back on under <strong>Settings → Editorial Desk</strong>.</p>
+            <div class="product-actions">
+                <a class="product-button product-button--primary" href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.68" target="_blank" rel="noopener noreferrer">Release v0.68</a>
+                <a class="product-button" href="{{ '/turbocode/changelog/' | relative_url }}#release-0-68">Technical changelog</a>
+            </div>
+        </div>
+    </section>
+
     <section class="product-news-section product-news-section--intro" id="news-0-67">
         <div class="product-news-section__label">
-            <p class="product-eyebrow">0.67 · What’s new</p>
+            <p class="product-eyebrow">0.67 · 29 November 2026</p>
         </div>
         <div class="product-news-copy">
             <p>Before multi-step work, the model now writes its plan in a quiet frame above the reply: one dot per step, filled as each step finishes, with a soft pulse on the one in progress. The list updates as work turns up and is saved with the session. It is there in every Coding and Studio session, custom profiles and custom prompts included, and two built-in skills, <code>plan</code> and <code>tasks</code>, teach the model how to split work into steps you can check.</p>
@@ -42,7 +59,7 @@ description: What's new in TurboCode 0.66 and 0.67, from your own system prompts
             <p>Sessions can now search the web. Turn on <strong>Web Search</strong> for a chat and TurboCode asks your own SearXNG instance first, then Brave when SearXNG is off or fails, and hands the model numbered sources it can cite. Searches run on the Mac, so the Brave key never enters Studio’s VM, and the model never chooses a URL.</p>
             <p>Bash is quieter as well: ordinary commands that stay inside the workspace, like <code>ls -la</code>, no longer ask for approval, and when one does, the card says what was stopped and which paths are outside. Prassitele’s head and torso skills now run as a single bundled Python script in Coding sessions.</p>
             <div class="product-actions">
-                <a class="product-button product-button--primary" href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.67" target="_blank" rel="noopener noreferrer">Release v0.67</a>
+                <a class="product-button" href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.67" target="_blank" rel="noopener noreferrer">Release v0.67</a>
                 <a class="product-button" href="{{ '/turbocode/changelog/' | relative_url }}#release-0-67">Technical changelog</a>
             </div>
         </div>
