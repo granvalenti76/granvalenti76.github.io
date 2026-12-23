@@ -3,6 +3,7 @@ title: "TurboCode Changelog"
 layout: turbocode
 tc_page: changelog
 toc:
+  - { id: release-0-69, title: "0.69" }
   - { id: release-0-68, title: "0.68" }
   - { id: release-0-67, title: "0.67" }
   - { id: release-0-66, title: "0.66" }
@@ -27,11 +28,72 @@ description: Release notes for TurboCode, a compact, fast agent harness for macO
         <p>What changed in TurboCode, release by release.</p>
     </header>
 
+    <article class="changelog-release" id="release-0-69">
+        <header class="changelog-release__header">
+            <div>
+                <h2>0.69</h2>
+                <p>Current release · Released 23 December 2026</p>
+            </div>
+            <a href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.69" target="_blank" rel="noopener noreferrer">View release on GitHub ↗</a>
+        </header>
+
+        <p class="changelog-release__summary">TurboCode 0.69 is about seeing what the model did. Commands appear in the chat while they run, and each turn ends with a receipt of the files it edited and the commands it ran. The inspector shows the session’s environment and starts from the list of changed files, and the composer shows what fills the context.</p>
+
+        <div class="changelog-release__facts">
+            <span>Turn receipt</span>
+            <span>Live commands</span>
+            <span>Environment inspector</span>
+            <span>Context breakdown</span>
+            <span>Line comments on edits</span>
+        </div>
+
+        <section class="changelog-section">
+            <h3>Features</h3>
+            <ul>
+                <li><strong>Turn receipt.</strong> Under the answer you find the files the turn edited, with <strong>Undo</strong> and <strong>Review</strong>, and the commands it ran, with exit code and duration. It covers Bash, Swift Package Manager, and Xcode builds and tests. It comes from the tools rather than from the answer, and is saved with the chat.</li>
+                <li><strong>Live commands.</strong> Each command appears in the chat while it runs, with the time elapsed, and takes its result when it finishes. This replaces the generic “Running command” line.</li>
+                <li><strong>Your request stays in view.</strong> When your message scrolls off, a bar at the top of the chat shows it with the progress of its task list. Click it to go back to the message.</li>
+                <li><strong>Commit button.</strong> <strong>Commit…</strong> under the latest receipt prepares a commit request in the composer, for the files this chat edited or for all uncommitted ones. You read it and send it.</li>
+                <li><strong>Line comments in Review Changes.</strong> Annotate the lines of an applied edit, removed ones included, and send your notes to the model with <strong>Send Review</strong>.</li>
+                <li><strong>Environment.</strong> The inspector shows the workspace and its path, the Git branch, <code>AGENTS.md</code>, and the session’s connectors, with or without Git. When there is no <code>AGENTS.md</code>, <strong>Create</strong> puts a request to write one in the composer.</li>
+                <li><strong>Changes.</strong> The inspector starts from the list of files and opens one diff at a time. <strong>This chat</strong> lists the uncommitted files the chat edited with the edit tools; <strong>Uncommitted</strong> lists them all, including those changed by shell commands. Diff lines wrap by default.</li>
+                <li><strong>Context breakdown.</strong> Click <strong>Context</strong> in the composer to see how much goes to tools, conversation, system prompt, and <code>AGENTS.md</code>. <strong>Compact Now</strong> is there for the models that support <code>/compact</code>.</li>
+                <li><strong>Codex.</strong> The <strong>Persistent</strong> reasoning effort is available for the models that offer it.</li>
+            </ul>
+        </section>
+
+        <section class="changelog-section">
+            <h3>Fixes</h3>
+            <ul>
+                <li><strong>Codex connection.</strong> Codex connects again when its model list contains a reasoning effort TurboCode does not know. The unknown effort is left out instead of making the whole list unreadable.</li>
+                <li><strong>Steering.</strong> An answer steered between two tool calls stays below your message, and the text written before it is kept. Two steering messages in one Codex turn no longer repeat earlier text.</li>
+                <li><strong>Saving mid-answer.</strong> Saving while an answer streams, for instance by opening the transcript, no longer records a second, partial copy of it.</li>
+                <li><strong>Idle CPU use.</strong> A task list left with a step in progress no longer keeps using the CPU after the turn has ended.</li>
+                <li><strong>Prompt cache.</strong> New sessions with the same configuration keep the same prompt prefix, so llama-server no longer recomputes it for each one.</li>
+                <li><strong>Prepared requests.</strong> A request placed in the composer is no longer selected as a whole, so the next key adds to it instead of erasing it.</li>
+                <li><strong>Folders without Git.</strong> The inspector no longer shows “Changes unavailable” for them.</li>
+            </ul>
+        </section>
+
+        <section class="changelog-section">
+            <h3>Good to know</h3>
+            <ul>
+                <li><strong>Earlier chats.</strong> Chats from earlier versions show only their edits in the receipt, not their commands.</li>
+                <li><strong>Inspector.</strong> It is open by default in Coding chats, at a narrow width you can drag wider. Closing it keeps it closed until you reopen it or restart the app.</li>
+                <li><strong>Context figures.</strong> The total comes from the provider; the parts are estimates. Codex shows only the total.</li>
+                <li><strong>Requirements.</strong> TurboCode needs macOS 27 and Apple silicon.</li>
+                <li><strong>First launch.</strong> This build is ad-hoc signed and not notarized. If macOS blocks it, approve it in <strong>System Settings → Privacy &amp; Security</strong>, or right-click the app and choose <strong>Open</strong>.</li>
+            </ul>
+        </section>
+
+        <p class="changelog-release__footer">See the <a href="https://github.com/granvalenti76/TurboCode/blob/v0.69/CHANGELOG.md" target="_blank" rel="noopener noreferrer">full changelog for v0.69</a> and <a href="https://github.com/granvalenti76/TurboCode/compare/v0.68...v0.69" target="_blank" rel="noopener noreferrer">all changes since v0.68</a>.</p>
+    </article>
+
     <article class="changelog-release" id="release-0-68">
         <header class="changelog-release__header">
             <div>
                 <h2>0.68</h2>
-                <p>Current release · Released 18 December 2026</p>
+                <p>Previous release · Released 18 December 2026</p>
             </div>
             <a href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.68" target="_blank" rel="noopener noreferrer">View release on GitHub ↗</a>
         </header>

@@ -1,8 +1,9 @@
 ---
-title: "TurboCode 0.68: runs Claude"
+title: "TurboCode 0.69: see what the model did"
 layout: turbocode
 tc_page: news
 toc:
+  - { id: news-0-69, title: "0.69 · Turn receipts" }
   - { id: news-0-68, title: "0.68 · Claude models" }
   - { id: news-0-67, title: "0.67 · Task list" }
   - { id: news-0-66, title: "0.66 · System Prompts" }
@@ -11,25 +12,44 @@ toc:
   - { id: news-0-61, title: "0.61 · Dynamic routing" }
   - { id: news-0-6, title: "0.6 · Xcode integration" }
 permalink: /turbocode/news/
-description: What's new in TurboCode 0.67 and 0.68, from a task list that shows the plan to Claude models and live reasoning captions.
+description: What's new in TurboCode 0.68 and 0.69, from Claude models to live commands, turn receipts, and a context breakdown.
 ---
 
 <div class="product-news-page">
     <header class="product-news-hero">
         <div class="product-news-hero__copy">
-            <div class="crumb">turbocode / news · versions 0.67 and 0.68</div>
-            <h1>TurboCode now runs Claude.</h1>
-            <p class="product-news-hero__lead">TurboCode 0.68 brings Claude models to Coding and Studio with your own Anthropic key, and tells you what a model is considering while it reasons. It builds on 0.67, which shows the plan as a task list.</p>
+            <div class="crumb">turbocode / news · versions 0.68 and 0.69</div>
+            <h1>See what the model did.</h1>
+            <p class="product-news-hero__lead">TurboCode 0.69 shows commands while they run and ends each turn with a receipt of what was edited and run. It builds on 0.68, which brought Claude models to Coding and Studio.</p>
             <div class="product-news-hero__meta">
                 <span>Current release</span>
-                <span>18 December 2026</span>
+                <span>23 December 2026</span>
             </div>
         </div>
     </header>
 
+    <section class="product-news-section product-news-section--intro" id="news-0-69">
+        <div class="product-news-section__label">
+            <p class="product-eyebrow">0.69 · What’s new</p>
+        </div>
+        <div class="product-news-copy">
+            <p>Each command now appears in the chat while it runs, with the time elapsed, and takes its result when it finishes. When the turn ends, a receipt under the answer lists the files it edited, with <strong>Undo</strong> and <strong>Review</strong>, and the commands it ran, with exit code and duration. The receipt comes from the tools, not from the model’s own account, so you can check whether the tests really ran.</p>
+            <figure class="product-demo__frame">
+                <img src="{{ '/assets/images/turbocode/turn-context-0-69.webp' | relative_url }}" width="2000" height="1232" alt="TurboCode 0.69: a Coding chat that checks Git status, the Environment inspector on the right, and the Context popover open above the composer.">
+                <figcaption>The Environment inspector on the right, and the context breakdown above the composer.</figcaption>
+            </figure>
+            <p>The inspector now opens with the session’s environment: workspace, Git branch, <code>AGENTS.md</code>, and connectors. Below it, changes start from a list of files, for this chat or for everything uncommitted. In the composer, click <strong>Context</strong> to see how much goes to tools, the system prompt, and the conversation, and compact it from there with the models that support it.</p>
+            <p>Reviewing is closer to hand, too. You can comment on the lines of an applied edit and send your notes to the model, and <strong>Commit…</strong> prepares a commit request for you to read and send. In a long answer, a bar at the top keeps your request in view with the progress of its task list.</p>
+            <div class="product-actions">
+                <a class="product-button product-button--primary" href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.69" target="_blank" rel="noopener noreferrer">Release v0.69</a>
+                <a class="product-button" href="{{ '/turbocode/changelog/' | relative_url }}#release-0-69">Technical changelog</a>
+            </div>
+        </div>
+    </section>
+
     <section class="product-news-section product-news-section--intro" id="news-0-68">
         <div class="product-news-section__label">
-            <p class="product-eyebrow">0.68 · What’s new</p>
+            <p class="product-eyebrow">0.68 · 18 December 2026</p>
         </div>
         <div class="product-news-copy">
             <p>Add your Anthropic key under <strong>Settings → Providers</strong> and Claude joins the composer, your profiles, and Studio. Settings lists the models your key can reach, and the composer offers the effort levels each one supports. You also choose the context window, from 50,000 to 200,000 tokens, and long chats compact themselves to stay inside it. DeepSeek gets the same model list, so neither provider needs a hand-edited file.</p>
@@ -37,7 +57,7 @@ description: What's new in TurboCode 0.67 and 0.68, from a task list that shows 
             <p>Failed tool calls are less disruptive, too. When a model sends malformed arguments, TurboCode tells it what was wrong inside the same turn so it can try again, and if a turn does end that way, “continue” picks up with the request still in the conversation.</p>
             <p>One thing to know before you update: <strong>Editorial Desk</strong> is now optional and off by default, for existing users too. Your drafts are kept, and you can turn it back on under <strong>Settings → Editorial Desk</strong>.</p>
             <div class="product-actions">
-                <a class="product-button product-button--primary" href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.68" target="_blank" rel="noopener noreferrer">Release v0.68</a>
+                <a class="product-button" href="https://github.com/granvalenti76/TurboCode/releases/tag/v0.68" target="_blank" rel="noopener noreferrer">Release v0.68</a>
                 <a class="product-button" href="{{ '/turbocode/changelog/' | relative_url }}#release-0-68">Technical changelog</a>
             </div>
         </div>

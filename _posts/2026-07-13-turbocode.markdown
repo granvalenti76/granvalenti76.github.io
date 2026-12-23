@@ -22,7 +22,7 @@ project_icon: /assets/images/turbocode-logo-provisional.png
 project_image: /assets/images/turbocode/projects-card.jpg
 project_image_alt: TurboCode Studio home, with capability cards and the composer
 project_image_position: 15% 50%
-project_status: v0.68
+project_status: v0.69
 project_platform: macOS · Swift · local models
 project_links:
   - { label: Docs, url: /turbocode/docs/ }
@@ -42,6 +42,7 @@ description: A compact, fast agent harness for macOS, written in Swift. It runs 
 <div class="crumb">turbocode / overview</div>
 <h1 id="overview">TurboCode</h1>
 <p class="sub">A compact, fast agent harness for macOS, written in Swift. It runs on a model you host, and asks before it touches your files.</p>
+<a class="whatsnew" href="{{ '/turbocode/news/' | relative_url }}#news-0-69"><b>New in 0.69</b> See what the model did <span aria-hidden="true">→</span></a>
 
 <figure class="hero"><img src="/assets/images/turbocode/studio-home.png" alt="TurboCode Studio home with capability cards, connectors and composer"><figcaption>Studio home in 0.65. A card writes a starter prompt; the home view never starts the VM.</figcaption></figure>
 
@@ -99,6 +100,10 @@ description: A compact, fast agent harness for macOS, written in Swift. It runs 
 <h2 id="releases"><span class="n">09</span>Releases</h2>
 <table>
   <tbody>
+    <tr><td>0.69</td><td>23 Dec</td><td>Turn receipts, live commands, context breakdown</td></tr>
+    <tr><td>0.68</td><td>18 Dec</td><td>Claude models, live reasoning captions</td></tr>
+    <tr><td>0.67</td><td>29 Nov</td><td>Task list, Web Search</td></tr>
+    <tr><td>0.66</td><td>25 Nov</td><td>System Prompts, automatic compaction</td></tr>
     <tr><td>0.65</td><td>12 Nov</td><td>First-launch setup, live progress answers, Studio skills</td></tr>
     <tr><td>0.64</td><td>10 Nov</td><td>Studio, Artifacts library, connectors</td></tr>
     <tr><td>0.63</td><td>8 Nov</td><td>Image input for local models</td></tr>

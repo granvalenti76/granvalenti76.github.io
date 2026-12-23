@@ -99,6 +99,12 @@ nav.side .pages a[aria-current="page"] { border-left-color: var(--mark); color: 
 .mobilebar .mpages a { color: var(--muted); text-decoration: none; padding: 2px 0; white-space: nowrap; }
 .mobilebar .mpages a[aria-current="page"] { color: var(--accent); font-weight: 600; border-bottom: 2px solid var(--mark); }
 
+/* latest news badge */
+.newtag { font: 600 11px/1 var(--mono); color: var(--accent); background: color-mix(in srgb, var(--mark) 16%, transparent); border-radius: 999px; padding: 2px 7px; margin-left: 5px; }
+.whatsnew { display: inline-block; margin-top: 18px; font: 14px/1.4 var(--sans); color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px; }
+.whatsnew b { font-weight: 600; color: var(--accent); margin-right: 6px; }
+.whatsnew:hover { border-color: var(--mark); color: var(--ink); }
+
 /* documentation */
 .docs-header { margin-bottom: 8px; }
 .docs-header__lead { font-size: 21px; color: var(--muted); margin: 12px 0 0; }
@@ -160,18 +166,18 @@ pre code { background: none; padding: 0; font-size: inherit; }
 {% assign tc = page.tc_page | default: "overview" %}
 <div class="mobilebar">
   <div class="mrow"><a class="mbrand" href="{{ '/turbocode/' | relative_url }}"><img src="/assets/images/turbocode-logo-provisional.png" alt="">TurboCode</a>{% if page.toc %}<select aria-label="Jump to section" onchange="location.hash=this.value">{% for t in page.toc %}<option value="{{ t.id }}">{{ t.title }}</option>{% endfor %}</select>{% endif %}</div>
-  <nav class="mpages" aria-label="TurboCode pages"><a href="{{ '/turbocode/' | relative_url }}"{% if tc == "overview" %} aria-current="page"{% endif %}>Overview</a><a href="{{ '/turbocode/docs/' | relative_url }}"{% if tc == "docs" %} aria-current="page"{% endif %}>Docs</a><a href="{{ '/turbocode/changelog/' | relative_url }}"{% if tc == "changelog" %} aria-current="page"{% endif %}>Changelog</a><a href="{{ '/turbocode/news/' | relative_url }}"{% if tc == "news" %} aria-current="page"{% endif %}>News</a></nav>
+  <nav class="mpages" aria-label="TurboCode pages"><a href="{{ '/turbocode/' | relative_url }}"{% if tc == "overview" %} aria-current="page"{% endif %}>Overview</a><a href="{{ '/turbocode/docs/' | relative_url }}"{% if tc == "docs" %} aria-current="page"{% endif %}>Docs</a><a href="{{ '/turbocode/changelog/' | relative_url }}"{% if tc == "changelog" %} aria-current="page"{% endif %}>Changelog</a><a href="{{ '/turbocode/news/' | relative_url }}"{% if tc == "news" %} aria-current="page"{% endif %}>News{% unless tc == "news" %} <span class="newtag">0.69</span>{% endunless %}</a></nav>
 </div>
 <div class="layout">
   <nav class="side" aria-label="TurboCode"><div class="in">
     <a class="home" href="{{ '/projects/' | relative_url }}">← granvalenti / projects</a>
     <a class="brand" href="{{ '/turbocode/' | relative_url }}"><img src="/assets/images/turbocode-logo-provisional.png" alt="">TurboCode</a>
-    <div class="ver">v0.68 · 18 Dec 2026 · GPL v3</div>
+    <div class="ver">v0.69 · 23 Dec 2026 · GPL v3</div>
     <ul class="pages">
       <li><a href="{{ '/turbocode/' | relative_url }}"{% if tc == "overview" %} aria-current="page"{% endif %}>Overview</a></li>
       <li><a href="{{ '/turbocode/docs/' | relative_url }}"{% if tc == "docs" %} aria-current="page"{% endif %}>Documentation</a></li>
       <li><a href="{{ '/turbocode/changelog/' | relative_url }}"{% if tc == "changelog" %} aria-current="page"{% endif %}>Changelog</a></li>
-      <li><a href="{{ '/turbocode/news/' | relative_url }}"{% if tc == "news" %} aria-current="page"{% endif %}>News</a></li>
+      <li><a href="{{ '/turbocode/news/' | relative_url }}"{% if tc == "news" %} aria-current="page"{% endif %}>News{% unless tc == "news" %} <span class="newtag">0.69</span>{% endunless %}</a></li>
     </ul>
     {% if page.toc %}
     <h5>On this page</h5>
