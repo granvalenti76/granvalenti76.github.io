@@ -87,9 +87,11 @@ description: A compact, fast agent harness for macOS, written in Swift. It runs 
     <tr><td>Apple on-device</td><td>Titles, progress answers, small tasks</td><td>Nothing; about 8k tokens</td></tr>
     <tr><td>OpenAI Codex</td><td>Frontier, when needed</td><td>Codex CLI, browser sign-in</td></tr>
     <tr><td>DeepSeek API</td><td>Frontier, when needed</td><td>Key in the Keychain</td></tr>
+    <tr><td>Anthropic API</td><td>Claude models, in Coding and Studio</td><td>Your own key, in the Keychain</td></tr>
   </tbody>
 </table>
 <p>The recommended setup is <code>llama-server</code> with Qwen3.6-35B-A3B or better. I've tested TurboCode with that model and with the dense <code>Qwen3.8-27B-GSQ-RCO-IQ2_XS.gguf</code> on a MacBook with M4 and 16&nbsp;GB of memory: with the KV cache quantized to q8, the dense 27B runs at about 10 tokens per second. A local model server is still recommended.</p>
+<p>To use Claude, add your Anthropic API key under <strong>Settings → Providers</strong> and choose one of the models it can reach. You set the context window there, from 50,000 to 200,000 tokens, and the effort in the composer.</p>
 
 <h2 id="safety"><span class="n">07</span>Safety</h2>
 <ul><li>Edits are revision-bound and shown for review; destructive file and Git operations need confirmation.</li><li>Studio commands never fall back to the Mac shell; no credentials or Mac environment variables enter the VM.</li><li>Credentials live in the Keychain; remote requests go only to the backend you pick.</li></ul>
